@@ -115,6 +115,32 @@ filme-3d-blender/
 
 ---
 
+### D. Carrossel Contínuo para Instagram (4:5, `1080×1350px`)
+
+```text
+meu-carrossel-instagram/
+├── raw/                            # Prints originais e logo sem alterar
+│   ├── logo.png
+│   ├── print-1.png                 # Um print por slide na ordem da narrativa
+│   ├── print-2.png
+│   └── print-N.png
+├── assets/                         # Prints já auditados com blur/tarja dark de privacidade + logo-dark.png
+│   ├── logo-dark.png
+│   ├── print-1.png
+│   └── print-N.png
+├── exports/                        # Slides prontos para upload no Instagram + prévias de conferência
+│   ├── slide-01-capa.png           # 1080x1350 PNG lossless
+│   ├── slide-02-<tema>.png
+│   ├── ...
+│   ├── slide-06-cta.png
+│   ├── preview-carrossel-continuo.jpg  # Faixa horizontal 0px gap validando continuidade nas emendas
+│   └── preview-grade-3x2.jpg           # Grade visual rápida
+├── hyperframes.json                # Configuração para captura determinística via snapshot
+└── index.html                      # Panorama único (N x 1080 x 1350px) + stepping GSAP
+```
+
+---
+
 ## 2. Prompts de Exemplo (Copiar, Colar e Adaptar)
 
 ### Prompt 1 — Instalar o stack completo de 19 skills em um projeto novo
@@ -253,4 +279,35 @@ Ajuste estes pontos no projeto e gere novos snapshots antes de re-renderizar:
 - t=12.8s · Cena 2 · legenda colando no mockup → desça cap-band em +25px (mantendo acima de y=1536).
 - t=21.0s · Cena 3 · aumentar opacidade da tarja de privacidade em print-5 para 90%.
 - Áudio · reduzir trilha BGM de volume 0.16 para 0.12 mantendo a voz em 1.0.
+```
+
+---
+
+### Prompt 10 — Criar carrossel contínuo de 6 slides para Instagram (4:5, `1080×1350px`)
+
+```text
+@[./meu-carrossel] Crie um carrossel contínuo de 6 slides para Instagram (formato vertical 4:5,
+1080x1350px) promovendo [NOME DO APP/PRODUTO], usando os prints e a logo da pasta.
+
+### Regras Obrigatórias
+- Privacidade (CRÍTICO): Inspecione todos os prints e aplique blur + tarja escura arredondada sobre
+  qualquer dado sensível (nomes completos, @handles, CPF, e-mails, telefones, senhas visíveis, placas ou endereços).
+- Minimalismo: Apenas 1 título bold curto (máx. 2 linhas), 1 subtítulo direto (máx. 2 linhas, sem palavra órfã)
+  e o print em destaque. Margens seguras de 80px nas laterais.
+- Continuidade Visual: Construa como panorama contínuo (6480x1350px fatiado em 6 slides) com linha luminosa,
+  degradês e grid conectando sem emenda entre os slides + indicador 01/06 a 06/06 e "Arraste →" nos slides 1 a 5.
+- Estética: Dark mode moderno (#0B0B0F + cor da marca), mockups de smartphone com leve inclinação 3D alternada
+  e destaques luminosos precisos nos elementos-chave da interface.
+
+### Estrutura Slide por Slide
+- Slide 1 (Capa): Título "[GANCHO]" | Subtítulo "[PROMESSA]" | Visual: print-1 em destaque.
+- Slide 2 (Diferencial 1): Título "[TÍTULO]" | Subtítulo "[EXPLICAÇÃO]" | Visual: print-2 + destaque.
+- Slide 3 (Diferencial 2): Título "[TÍTULO]" | Subtítulo "[EXPLICAÇÃO]" | Visual: print-3 + destaque.
+- Slide 4 (Prova / Cálculo): Título "[TÍTULO]" | Subtítulo "[EXPLICAÇÃO]" | Visual: print-4 + destaque.
+- Slide 5 (Controle / Benefício): Título "[TÍTULO]" | Subtítulo "[EXPLICAÇÃO]" | Visual: print-5 + destaque.
+- Slide 6 (CTA): Logo oficial centralizada em dark mode + Título "[CTA]" + Subtítulo com domínio em destaque
+  + botão visual estilizado "[ACESSE MEUSITE.APP]".
+
+Exporte os 6 PNGs em 1080x1350 dentro de `exports/`, gere `preview-carrossel-continuo.jpg` e inspecione
+todos os slides visualmente antes de entregar.
 ```

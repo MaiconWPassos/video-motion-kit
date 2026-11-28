@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>meucarro.app Marketplace — Carrossel Instagram 4:5 (6 Slides)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0b0b0f;
+        --gold: #ffc400;
+        --emerald: #10b981;
+        --ink: #f7f8fc;
+        --ink-muted: rgba(247, 248, 252, 0.74);
+        --font-sans: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      /* Seamless 6-slide Panorama Track (6 x 1080px = 6480px) */
+      #pano-track {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6480px;
+        height: 1350px;
+        background: #0b0b0f;
+      }
+
+      /* Continuous Ambient Lighting Orbs spanning across slide seams */
+      #pano-ambient {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 980px 640px at 540px 580px, rgba(255, 196, 0, 0.14) 0%, transparent 70%),
+          radial-gradient(ellipse 920px 620px at 1080px 880px, rgba(16, 185, 129, 0.12) 0%, transparent 68%),
+          radial-gradient(ellipse 980px 680px at 1620px 640px, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+          radial-gradient(ellipse 920px 620px at 2160px 460px, rgba(255, 196, 0, 0.11) 0%, transparent 68%),
+          radial-gradient(ellipse 980px 660px at 2700px 680px, rgba(255, 196, 0, 0.14) 0%, transparent 70%),
+          radial-gradient(ellipse 940px 620px at 3240px 920px, rgba(56, 130, 255, 0.11) 0%, transparent 68%),
+          radial-gradient(ellipse 980px 660px at 3780px 620px, rgba(255, 196, 0, 0.15) 0%, transparent 70%),
+          radial-gradient(ellipse 960px 640px at 4320px 480px, rgba(255, 140, 0, 0.11) 0%, transparent 68%),
+          radial-gradient(ellipse 980px 660px at 4860px 680px, rgba(255, 196, 0, 0.15) 0%, transparent 70%),
+          radial-gradient(ellipse 920px 620px at 5400px 760px, rgba(16, 185, 129, 0.11) 0%, transparent 68%),
+          radial-gradient(ellipse 1040px 760px at 5940px 580px, rgba(255, 196, 0, 0.2) 0%, rgba(255, 196, 0, 0.04) 45%, transparent 72%);
+      }
+
+      /* Continuous Subtle Automotive Floor Grid across all 6 slides */
+      #pano-grid-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 460px;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      #pano-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 196, 0, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 196, 0, 0.08) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 55%, rgba(0, 0, 0, 0.18) 100%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 55%, rgba(0, 0, 0, 0.18) 100%);
+      }
+
+      /* Continuous Light Ribbon SVG connecting Slide 1 -> Slide 6 seamlessly */
+      #pano-ribbon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6480px;
+        height: 1350px;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* Individual 1080x1350 Slide Container (strict 80px horizontal safe margins) */
+      .slide {
+        position: absolute;
+        top: 0;
+        width: 1080px;
+        height: 1350px;
+        z-index: 5;
+        overflow: hidden;
+      }
+
+      #slide-1 { left: 0px; }
+      #slide-2 { left: 1080px; }
+      #slide-3 { left: 2160px; }
+      #slide-4 { left: 3240px; }
+      #slide-5 { left: 4320px; }
+      #slide-6 { left: 5400px; }
+
+      /* Top Minimal Header Bar (x = 80..1000, y = 52..88) */
+      .top-bar {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 52px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10;
+      }
+
+      .brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mini img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .brand-mini-tag {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(247, 248, 252, 0.5);
+        padding-left: 12px;
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .page-pill {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: rgba(247, 248, 252, 0.85);
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .page-pill span {
+        color: #ffc400;
+      }
+
+      .page-pill.trust span {
+        color: #10b981;
+      }
+
+      /* Editorial Headline & Subtitle Block (x = 80..1000, y = 114..326) */
+      .copy-block {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 116px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 10;
+      }
+
+      .accent-rule {
+        width: 56px;
+        height: 5px;
+        border-radius: 99px;
+        background: #ffc400;
+        box-shadow: 0 0 18px rgba(255, 196, 0, 0.72);
+        margin-bottom: 16px;
+      }
+
+      .accent-rule.trust {
+        background: linear-gradient(90deg, #10b981, #ffc400);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.72);
+      }
+
+      .slide-title {
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: #f7f8fc;
+        text-shadow: 0 10px 28px rgba(0, 0, 0, 0.68);
+      }
+
+      .slide-title .hl {
+        color: #ffc400;
+      }
+
+      .slide-title .hl-trust {
+        color: #10b981;
+      }
+
+      .slide-sub {
+        margin-top: 14px;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.38;
+        letter-spacing: -0.01em;
+        color: rgba(247, 248, 252, 0.78);
+        max-width: 900px;
+      }
+
+      /* Flat 2D Glow/Shadow Backdrop behind 3D Mockup (zero Z-plane clipping!) */
+      .phone-glow {
+        position: absolute;
+        left: 318px;
+        top: 416px;
+        width: 444px;
+        height: 790px;
+        border-radius: 54px;
+        background: radial-gradient(ellipse at center, rgba(255, 196, 0, 0.28) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 80%);
+        filter: blur(34px);
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      .phone-glow.trust {
+        background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.34) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 80%);
+      }
+
+      /* 3D Perspective Smartphone Mockup Stage (y = 374..1224) */
+      .phone-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        perspective: 1550px;
+        pointer-events: none;
+      }
+
+      .phone-card {
+        position: absolute;
+        left: 327px;
+        top: 380px;
+        width: 426px;
+        height: 842px;
+        border-radius: 44px;
+        padding: 10px;
+        background: linear-gradient(145deg, #32374b 0%, #14151e 48%, #2e2b1f 100%);
+        box-shadow:
+          0 36px 84px rgba(0, 0, 0, 0.86),
+          0 0 0 1.5px rgba(255, 196, 0, 0.38),
+          inset 0 2px 3px rgba(255, 255, 255, 0.25);
+        transform-style: preserve-3d;
+      }
+
+      .phone-card.trust {
+        background: linear-gradient(145deg, #27403e 0%, #14151e 48%, #2c291e 100%);
+        box-shadow:
+          0 36px 84px rgba(0, 0, 0, 0.86),
+          0 0 0 1.5px rgba(16, 185, 129, 0.48),
+          inset 0 2px 3px rgba(255, 255, 255, 0.25);
+      }
+
+      /* Subtle Alternating 3D Perspectives (static CSS OK since GSAP only shifts #pano-track!) */
+      .tilt-left {
+        transform: rotateY(-7deg) rotateX(3deg);
+      }
+
+      .tilt-right {
+        transform: rotateY(7deg) rotateX(3deg);
+      }
+
+      .phone-viewport {
+        position: relative;
+        width: 406px;
+        height: 822px;
+        border-radius: 34px;
+        overflow: hidden;
+        background: #f5f5f7;
+      }
+
+      .phone-img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      /* Subtle Diagonal Specular Reflection */
+      .phone-sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(118deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 56%);
+        pointer-events: none;
+      }
+
+      /* Pixel-Locked Highlight Boxes inside 406x822 Viewport (scale = 406/490 = 0.82857) */
+      .hl-cpf {
+        position: absolute;
+        left: 18px;
+        top: 654px;
+        width: 370px;
+        height: 44px;
+        border-radius: 12px;
+        border: 2.5px solid rgba(16, 185, 129, 0.94);
+        background: rgba(16, 185, 129, 0.1);
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.44);
+      }
+
+      .hl-btn-1 {
+        position: absolute;
+        left: 24px;
+        top: 452px;
+        width: 358px;
+        height: 45px;
+        border-radius: 23px;
+        border: 2.5px solid rgba(255, 196, 0, 0.96);
+        box-shadow: 0 0 22px rgba(255, 196, 0, 0.56);
+      }
+
+      .hl-btn-2 {
+        position: absolute;
+        left: 24px;
+        top: 603px;
+        width: 358px;
+        height: 45px;
+        border-radius: 23px;
+        border: 2.5px solid rgba(255, 196, 0, 0.82);
+        box-shadow: 0 0 18px rgba(255, 196, 0, 0.4);
+      }
+
+      .hl-fipe-total {
+        position: absolute;
+        left: 18px;
+        top: 238px;
+        width: 370px;
+        height: 76px;
+        border-radius: 16px;
+        border: 2.5px solid rgba(255, 196, 0, 0.96);
+        background: rgba(255, 196, 0, 0.13);
+        box-shadow: 0 0 24px rgba(255, 196, 0, 0.52);
+      }
+
+      .hl-fipe-row {
+        position: absolute;
+        left: 18px;
+        top: 360px;
+        width: 370px;
+        height: 34px;
+        border-radius: 10px;
+        border: 2px solid rgba(255, 196, 0, 0.82);
+        background: rgba(255, 196, 0, 0.09);
+        box-shadow: 0 0 16px rgba(255, 196, 0, 0.36);
+      }
+
+      .hl-price-edit {
+        position: absolute;
+        left: 22px;
+        top: 386px;
+        width: 362px;
+        height: 48px;
+        border-radius: 24px;
+        border: 3px solid rgba(255, 196, 0, 0.98);
+        background: rgba(255, 196, 0, 0.14);
+        box-shadow: 0 0 26px rgba(255, 196, 0, 0.56);
+      }
+
+      /* Floating Minimalist Shield Badge on Slide 2 (inside 80px safe margin!) */
+      .shield-float {
+        position: absolute;
+        left: 704px;
+        top: 416px;
+        width: 114px;
+        height: 114px;
+        border-radius: 30px;
+        z-index: 9;
+        background: rgba(14, 18, 26, 0.94);
+        border: 2px solid rgba(16, 185, 129, 0.82);
+        box-shadow:
+          0 22px 46px rgba(0, 0, 0, 0.78),
+          0 0 34px rgba(16, 185, 129, 0.45),
+          inset 0 1px 2px rgba(255, 255, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Slide 6 Centered CTA Hero */
+      .cta-center {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 230px;
+        bottom: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 10;
+      }
+
+      .cta-logo-halo {
+        position: absolute;
+        left: 220px;
+        top: 310px;
+        width: 640px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(255, 196, 0, 0.3) 0%, transparent 72%);
+        filter: blur(34px);
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      .cta-logo {
+        width: 520px;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.76));
+        margin-bottom: 58px;
+      }
+
+      .cta-title {
+        font-size: 58px;
+        font-weight: 900;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: #f7f8fc;
+        text-shadow: 0 12px 34px rgba(0, 0, 0, 0.76);
+      }
+
+      .cta-title .hl {
+        color: #ffc400;
+      }
+
+      .cta-sub {
+        margin-top: 24px;
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: rgba(247, 248, 252, 0.8);
+        max-width: 780px;
+      }
+
+      .cta-sub strong {
+        color: #ffc400;
+        font-weight: 800;
+      }
+
+      .cta-button {
+        margin-top: 56px;
+        padding: 24px 54px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ffc400 0%, #ffb000 100%);
+        color: #0b0b0f;
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow:
+          0 0 42px rgba(255, 196, 0, 0.45),
+          0 18px 42px rgba(0, 0, 0, 0.72),
+          inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      /* Bottom Continuity Bar (x = 80..1000, y = 1264..1300) */
+      .bottom-bar {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 48px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10;
+      }
+
+      .dots {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 99px;
+        background: rgba(247, 248, 252, 0.24);
+      }
+
+      .dot.active {
+        width: 34px;
+        background: #ffc400;
+        box-shadow: 0 0 14px rgba(255, 196, 0, 0.75);
+      }
+
+      .dot.active.trust {
+        background: #10b981;
+        box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
+      }
+
+      .swipe-hint {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(247, 248, 252, 0.78);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .swipe-hint span {
+        color: #ffc400;
+        font-size: 24px;
+      }
+
+      .swipe-hint.trust span {
+        color: #10b981;
+      }
+
+      .footer-url {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: rgba(255, 196, 0, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1350"
+      data-fps="30"
+    >
+      <div id="pano-track">
+        <!-- Seamless Cross-Slide Ambient Glows & Floor Grid -->
+        <div id="pano-ambient" data-layout-ignore="true"></div>
+        <div id="pano-grid-wrap" data-layout-ignore="true">
+          <div id="pano-grid"></div>
+        </div>
+
+        <!-- Seamless Glowing Light Ribbon connecting all 6 slides across seams -->
+        <svg id="pano-ribbon" viewBox="0 0 6480 1350" fill="none" data-layout-ignore="true">
+          <defs>
+            <linearGradient id="ribbonGrad" x1="0" y1="0" x2="6480" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFC400" stop-opacity="0.18" />
+              <stop offset="16%" stop-color="#FFC400" stop-opacity="0.58" />
+              <stop offset="30%" stop-color="#10B981" stop-opacity="0.65" />
+              <stop offset="48%" stop-color="#FFC400" stop-opacity="0.52" />
+              <stop offset="68%" stop-color="#FFC400" stop-opacity="0.6" />
+              <stop offset="85%" stop-color="#10B981" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FFC400" stop-opacity="0.62" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 0 880 C 420 790, 740 930, 1080 840 C 1420 750, 1780 900, 2160 800 C 2540 700, 2900 880, 3240 820 C 3580 760, 3960 910, 4320 810 C 4680 710, 5040 870, 5400 790 C 5760 710, 6120 770, 6480 720"
+            stroke="url(#ribbonGrad)"
+            stroke-width="3"
+          />
+          <path
+            d="M 0 904 C 420 820, 740 956, 1080 866 C 1420 776, 1780 926, 2160 826 C 2540 726, 2900 906, 3240 846 C 3580 786, 3960 936, 4320 836 C 4680 736, 5040 896, 5400 816 C 5760 736, 6120 796, 6480 746"
+            stroke="url(#ribbonGrad)"
+            stroke-width="1.2"
+            stroke-opacity="0.45"
+          />
+        </svg>
+
+        <!-- ==================== SLIDE 1: CAPA (GANCHO) ==================== -->
+        <section id="slide-1" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <img src="assets/logo-dark.png" alt="meucarro.app" />
+              <span class="brand-mini-tag">MARKETPLACE</span>
+            </div>
+            <div class="page-pill"><span>01</span>/06</div>
+          </div>
+
+          <div class="copy-block">
+            <div class="accent-rule"></div>
+            <h1 class="slide-title">CHEGA DE <span class="hl">GOLPISTA</span><br />AO ANUNCIAR SEU CARRO</h1>
+            <p class="slide-sub">Conheça o marketplace feito para quem valoriza projeto de verdade.</p>
+          </div>
+
+          <div class="phone-glow"></div>
+          <div class="phone-stage">
+            <div class="phone-card tilt-left">
+              <div class="phone-viewport">
+                <img class="phone-img" src="assets/print-1.png" alt="Vitrine do Marketplace meucarro.app" />
+                <div class="phone-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="swipe-hint">Arraste <span>→</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: SEGURANÇA (CPF) ==================== -->
+        <section id="slide-2" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <img src="assets/logo-dark.png" alt="meucarro.app" />
+              <span class="brand-mini-tag">MARKETPLACE</span>
+            </div>
+            <div class="page-pill trust"><span>02</span>/06</div>
+          </div>
+
+          <div class="copy-block">
+            <div class="accent-rule trust"></div>
+            <h1 class="slide-title">UMA CAMADA A MAIS<br />DE <span class="hl-trust">SEGURANÇA</span></h1>
+            <p class="slide-sub">No cadastro, os dados de CPF são analisados para conferir se realmente batem — filtrando golpistas logo na entrada.</p>
+          </div>
+
+          <div class="phone-glow trust"></div>
+          <div class="phone-stage">
+            <div class="phone-card trust tilt-right">
+              <div class="phone-viewport">
+                <img class="phone-img" src="assets/print-2.png" alt="Validação de CPF no cadastro" />
+                <div class="hl-cpf"></div>
+                <div class="phone-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="shield-float" data-layout-ignore="true">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <path
+                d="M32 6L10 15V31C10 45.2 19.4 57.6 32 61C44.6 57.6 54 45.2 54 31V15L32 6Z"
+                fill="rgba(16, 185, 129, 0.22)"
+                stroke="#10B981"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22 33L29 40L43 24"
+                stroke="#F7F8FC"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot"></div><div class="dot active trust"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="swipe-hint trust">Arraste <span>→</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: CONTROLE DE CONTATO ==================== -->
+        <section id="slide-3" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <img src="assets/logo-dark.png" alt="meucarro.app" />
+              <span class="brand-mini-tag">MARKETPLACE</span>
+            </div>
+            <div class="page-pill"><span>03</span>/06</div>
+          </div>
+
+          <div class="copy-block">
+            <div class="accent-rule"></div>
+            <h1 class="slide-title">VOCÊ NO <span class="hl">CONTROLE</span><br />DA NEGOCIAÇÃO</h1>
+            <p class="slide-sub">Ninguém entra em contato direto com você. Veja quem demonstrou interesse e escolha com quem quer conversar.</p>
+          </div>
+
+          <div class="phone-glow"></div>
+          <div class="phone-stage">
+            <div class="phone-card tilt-left">
+              <div class="phone-viewport">
+                <img class="phone-img" src="assets/print-3.png" alt="Lista de interessados" />
+                <div class="hl-btn-1"></div>
+                <div class="hl-btn-2"></div>
+                <div class="phone-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="swipe-hint">Arraste <span>→</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: PREÇO REAL (FIPE + MODS) ==================== -->
+        <section id="slide-4" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <img src="assets/logo-dark.png" alt="meucarro.app" />
+              <span class="brand-mini-tag">MARKETPLACE</span>
+            </div>
+            <div class="page-pill"><span>04</span>/06</div>
+          </div>
+
+          <div class="copy-block">
+            <div class="accent-rule"></div>
+            <h1 class="slide-title">A FIPE NÃO CONTA<br /><span class="hl">SEU PROJETO</span></h1>
+            <p class="slide-sub">O app sugere o preço real do seu carro cruzando a Tabela FIPE com todas as modificações estéticas e de performance.</p>
+          </div>
+
+          <div class="phone-glow"></div>
+          <div class="phone-stage">
+            <div class="phone-card tilt-right">
+              <div class="phone-viewport">
+                <img class="phone-img" src="assets/print-4.png" alt="Sugestão de valor real FIPE + modificações" />
+                <div class="hl-fipe-total"></div>
+                <div class="hl-fipe-row"></div>
+                <div class="phone-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="swipe-hint">Arraste <span>→</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: LIBERDADE DO DONO ==================== -->
+        <section id="slide-5" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <img src="assets/logo-dark.png" alt="meucarro.app" />
+              <span class="brand-mini-tag">MARKETPLACE</span>
+            </div>
+            <div class="page-pill"><span>05</span>/06</div>
+          </div>
+
+          <div class="copy-block">
+            <div class="accent-rule"></div>
+            <h1 class="slide-title">MAS O PREÇO FINAL<br />É <span class="hl">VOCÊ QUEM ESCOLHE</span></h1>
+            <p class="slide-sub">A sugestão é só uma referência inteligente. No seu anúncio, quem define quanto o carro vale é você.</p>
+          </div>
+
+          <div class="phone-glow"></div>
+          <div class="phone-stage">
+            <div class="phone-card tilt-left">
+              <div class="phone-viewport">
+                <img class="phone-img" src="assets/print-5.png" alt="Campo editável de preço do anúncio" />
+                <div class="hl-price-edit"></div>
+                <div class="phone-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+            </div>
+            <div class="swipe-hint">Arraste <span>→</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: ENCERRAMENTO (CTA) ==================== -->
+        <section id="slide-6" class="slide">
+          <div class="top-bar">
+            <div class="brand-mini">
+              <span class="brand-mini-tag" style="padding-left:0;border:none;">MARKETPLACE</span>
+            </div>
+            <div class="page-pill"><span>06</span>/06</div>
+          </div>
+
+          <div class="cta-logo-halo"></div>
+          <div class="cta-center">
+            <img class="cta-logo" src="assets/logo-dark.png" alt="Logo oficial meucarro.app" />
+            <h1 class="cta-title">ANUNCIE COM MAIS<br /><span class="hl">SEGURANÇA E CONTROLE</span></h1>
+            <p class="cta-sub">Acesse <strong>meucarro.app</strong> e coloque<br />seu projeto na vitrine certa.</p>
+            <div class="cta-button">
+              <span>ACESSE MEUCARRO.APP</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="dots">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+            </div>
+            <div class="footer-url">meucarro.app</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Deterministic slide stepping: 0..1 = Slide 1, 1..2 = Slide 2, ..., 5..6 = Slide 6
+      tl.fromTo("#pano-track", { x: 0 }, { x: 0, duration: 0.99, ease: "none" }, 0);
+      tl.to("#pano-track", { x: -1080, duration: 0.001, ease: "none" }, 1.0);
+      tl.to("#pano-track", { x: -2160, duration: 0.001, ease: "none" }, 2.0);
+      tl.to("#pano-track", { x: -3240, duration: 0.001, ease: "none" }, 3.0);
+      tl.to("#pano-track", { x: -4320, duration: 0.001, ease: "none" }, 4.0);
+      tl.to("#pano-track", { x: -5400, duration: 0.001, ease: "none" }, 5.0);
+      tl.to("#pano-track", { x: -5400, duration: 0.99, ease: "none" }, 5.01);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

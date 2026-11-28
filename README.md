@@ -1,6 +1,6 @@
 # video-motion-kit
 
-Skill única (`video-motion-kit`) que consolida **todas as 19 skills** de produção de vídeo, motion graphics 3D, edição talking-head, copywriting, análise de vídeos e Blender procedural em um **único repositório instalável** — com guia passo a passo e scripts automatizados para replicar o setup completo em qualquer projeto novo ou máquina nova.
+Skill única (`video-motion-kit`) que consolida **todas as 19 skills** de produção de vídeo, motion graphics 3D, **carrosséis contínuos para Instagram (4:5 `1080×1350px`)**, edição talking-head, copywriting, análise de vídeos e Blender procedural em um **único repositório instalável** — com guia passo a passo e scripts automatizados para replicar o setup completo em qualquer projeto novo ou máquina nova.
 
 ## O que está consolidado nesta skill
 
@@ -74,15 +74,27 @@ bash ./skills/video-motion-kit/scripts/install-kit.sh --scope global --target-di
 
 ---
 
-## Exemplo real gerado com este kit (`meucarro.app`)
+## Exemplos reais gerados com este kit (`meucarro.app`)
 
-O repositório já inclui um projeto completo e pronto para rodar em [`examples/meu-carro-anuncio/`](examples/meu-carro-anuncio/) — anúncio vertical **9:16 (1080×1920, 60fps, 38,5s)** criado seguindo exatamente o playbook do `video-motion-kit` (**0 erros e 0 avisos** no `hyperframes check`, privacidade mascarada no asset e áudio sincronizado palavra por palavra):
+### 1. Anúncio Vertical 9:16 60fps (`examples/meu-carro-anuncio/`)
+
+Projeto completo e pronto para rodar em [`examples/meu-carro-anuncio/`](examples/meu-carro-anuncio/) — anúncio vertical **9:16 (1080×1920, 60fps, 38,5s)** criado seguindo exatamente o playbook do `video-motion-kit` (**0 erros e 0 avisos** no `hyperframes check`, privacidade mascarada no asset e áudio sincronizado palavra por palavra):
 
 ![Preview do anúncio vertical meucarro.app](./examples/meu-carro-anuncio/preview-frames.jpg)
 
 - **MP4 renderizado:** [`examples/meu-carro-anuncio/renders/meucarro-anuncio-9x16-60fps.mp4`](examples/meu-carro-anuncio/renders/meucarro-anuncio-9x16-60fps.mp4)
 - **Código editável (HyperFrames + GSAP 3D):** [`examples/meu-carro-anuncio/index.html`](examples/meu-carro-anuncio/index.html) e [`examples/meu-carro-anuncio/compositions/`](examples/meu-carro-anuncio/compositions/)
 - **Detalhes completos e comandos para re-renderizar:** [`examples/meu-carro-anuncio/README.md`](examples/meu-carro-anuncio/README.md)
+
+### 2. Carrossel Contínuo Instagram 4:5 (`examples/meu-carro-marketplace-carrossel/`)
+
+Carrossel de **6 slides (`1080×1350px`)** em panorama contínuo (`6480×1350px` fatiado em 6 PNGs lossless) com linha luminosa e degradês conectando todos os slides sem emenda, mockups 3D alternados, margens seguras de `80px` e privacidade mascarada diretamente nos prints:
+
+![Preview do carrossel contínuo meucarro.app Marketplace](./examples/meu-carro-marketplace-carrossel/exports/preview-carrossel-continuo.jpg)
+
+- **6 slides PNG prontos (`1080×1350px`):** [`examples/meu-carro-marketplace-carrossel/exports/`](examples/meu-carro-marketplace-carrossel/exports/)
+- **Panorama HTML/CSS editável:** [`examples/meu-carro-marketplace-carrossel/index.html`](examples/meu-carro-marketplace-carrossel/index.html)
+- **Playbook técnico de carrossel 4:5:** [`skills/video-motion-kit/references/instagram-carousel.md`](skills/video-motion-kit/references/instagram-carousel.md)
 
 ---
 
@@ -107,7 +119,7 @@ meu-novo-anuncio/
 └── REVIEW.md                       # Relatório de QA visual e técnico
 ```
 
-> Veja também as estruturas para **vídeo longo talking-head** e **Blender 3D procedural** em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
+> Veja também as estruturas para **vídeo longo talking-head**, **carrossel contínuo Instagram 4:5** e **Blender 3D procedural** em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
 
 ---
 
@@ -149,7 +161,19 @@ Ajuste e gere novos snapshots antes de renderizar:
 - Áudio · baixar BGM de 0.16 para 0.12 mantendo a locução em 1.0.
 ```
 
-> Biblioteca completa com **9 prompts prontos** (incluindo *talking-head*, *Reels/Shorts*, *Motion Showreel*, *site para vídeo* e *Blender 3D Cycles*) em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
+### 5. Criar carrossel contínuo de 6 slides para Instagram (4:5, `1080×1350px`)
+
+```text
+@[./meu-carrossel] Use a skill video-motion-kit para criar um carrossel contínuo de 6 slides
+para Instagram (4:5, 1080x1350px) promovendo [MEU APP] com os prints e logo da pasta:
+- Privacidade (CRÍTICO): aplique blur + tarja escura arredondada sobre qualquer dado sensível nos prints.
+- Construa em panorama contínuo (6480x1350px fatiado em 6 PNGs) com linha luminosa e grid conectando os slides,
+  margens laterais de 80px, contador 01/06..06/06 e "Arraste →" nos slides 1 a 5.
+- 1 título curto bold + 1 subtítulo direto (máx. 2 linhas, sem palavra órfã) + mockup 3D em destaque por slide.
+- Exporte os 6 PNGs 1080x1350 em exports/, gere a prévia panorâmica e inspecione todos visualmente.
+```
+
+> Biblioteca completa com **10 prompts prontos** (incluindo *carrossel Instagram 4:5*, *talking-head*, *Reels/Shorts*, *Motion Showreel*, *site para vídeo* e *Blender 3D Cycles*) em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
 
 ---
 
@@ -171,24 +195,34 @@ video-motion-kit/
 ├── README.md
 ├── LICENSE
 ├── examples/
-│   └── meu-carro-anuncio/                        # Exemplo real 9:16 60fps (código + assets mascarados + MP4)
+│   ├── meu-carro-anuncio/                        # Exemplo real 9:16 60fps (código + assets mascarados + MP4)
+│   │   ├── README.md
+│   │   ├── REVIEW.md
+│   │   ├── preview-frames.jpg
+│   │   ├── hyperframes.json
+│   │   ├── index.html
+│   │   ├── transcript_words.json
+│   │   ├── assets/
+│   │   ├── compositions/
+│   │   └── renders/meucarro-anuncio-9x16-60fps.mp4
+│   └── meu-carro-marketplace-carrossel/          # Exemplo real Carrossel 4:5 (panorama + 6 PNGs + assets mascarados)
 │       ├── README.md
-│       ├── REVIEW.md
-│       ├── preview-frames.jpg
 │       ├── hyperframes.json
 │       ├── index.html
-│       ├── transcript_words.json
 │       ├── assets/
-│       ├── compositions/
-│       └── renders/meucarro-anuncio-9x16-60fps.mp4
+│       └── exports/
+│           ├── slide-01-capa.png .. slide-06-cta-meucarro.png
+│           ├── preview-carrossel-continuo.jpg
+│           └── preview-grade-3x2.jpg
 └── skills/
     └── video-motion-kit/
         ├── SKILL.md                              # Skill única (ponto de entrada)
         ├── references/
         │   ├── install-guide.md                  # Passo a passo completo de instalação
-        │   ├── prompts-and-structure.md          # Organização de artefatos + 9 prompts prontos
+        │   ├── prompts-and-structure.md          # Organização de artefatos + 10 prompts prontos
         │   ├── skill-matrix.md                   # Mapa das 19 skills e roteamento
         │   ├── production-playbook.md            # Playbook unificado de produção e QA
+        │   ├── instagram-carousel.md             # Guia completo de Carrossel Contínuo Instagram 4:5
         │   └── blender-3d-motion.md              # Guia completo Blender + Cycles headless
         ├── templates/
         │   └── blender-3d-motion/

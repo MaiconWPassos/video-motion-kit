@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+      font-family: "Inter", sans-serif;
+      pointer-events: none;
+    }
+
+    /* Clean Caption Band:
+       Centered at x = 540, width 760px (x in [160, 920] -> pills fit text <= 700px -> >18% right margin!)
+       y = 1345..1455 -> >465px (24.2%) above bottom edge (well above 20% Ad CTA zone = 1536px!) */
+    #cap-band {
+      position: absolute;
+      left: 160px;
+      width: 760px;
+      top: 1345px;
+      height: 120px;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .cap-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 20px;
+      max-width: 740px;
+      padding: 14px 30px;
+      border-radius: 20px;
+      background: rgba(11, 11, 15, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      opacity: 0;
+    }
+
+    .cap-w {
+      display: inline-block;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: rgba(247, 248, 252, 0.72);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-track" data-width="1080" data-height="1920">
+    <div id="cap-band" data-layout-allow-caption-zone="true" data-layout-allow-overflow="true" data-layout-allow-safe-zone="true">
+      <div id="cg-01" class="clip cap-group" data-start="0.06" data-duration="0.80" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="0.06" data-e="0.14">A</span><span class="cap-w" data-s="0.14" data-e="0.44">TABELA</span><span class="cap-w" data-s="0.44" data-e="0.84">FIPE</span></div></div>
+      <div id="cg-02" class="clip cap-group" data-start="0.86" data-duration="0.82" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="0.86" data-e="1.20">NÃO</span><span class="cap-w" data-s="1.20" data-e="1.66">CONTA</span></div></div>
+      <div id="cg-03" class="clip cap-group" data-start="1.68" data-duration="1.26" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="1.68" data-e="1.88">O QUE</span><span class="cap-w" data-s="1.88" data-e="2.14">VOCÊ</span><span class="cap-w" data-s="2.14" data-e="2.46">JÁ</span><span class="cap-w" data-s="2.46" data-e="2.92">INVESTIU</span></div></div>
+      <div id="cg-04" class="clip cap-group" data-start="2.94" data-duration="1.02" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="2.94" data-e="3.04">NO</span><span class="cap-w" data-s="3.04" data-e="3.18">SEU</span><span class="cap-w" data-s="3.18" data-e="3.94">CARRO...</span></div></div>
+      <div id="cg-05" class="clip cap-group" data-start="3.98" data-duration="2.20" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="4.00" data-e="4.32">MAS O</span><span class="cap-w" data-s="4.32" data-e="5.42">MEUCARRO.APP</span><span class="cap-w" data-s="5.42" data-e="6.10">CONTA!</span></div></div>
+
+      <div id="cg-06" class="clip cap-group" data-start="6.62" data-duration="1.34" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="6.64" data-e="6.82">VOCÊ</span><span class="cap-w" data-s="6.82" data-e="7.30">CADASTRA</span><span class="cap-w" data-s="7.30" data-e="7.48">SEU</span><span class="cap-w" data-s="7.48" data-e="7.92">CARRO,</span></div></div>
+      <div id="cg-07" class="clip cap-group" data-start="8.10" data-duration="1.36" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="8.12" data-e="8.40">LANÇA</span><span class="cap-w" data-s="8.40" data-e="9.02">TODAS AS</span><span class="cap-w" data-s="9.02" data-e="9.44">MELHORIAS</span></div></div>
+      <div id="cg-08" class="clip cap-group" data-start="9.46" data-duration="1.56" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="9.46" data-e="10.12">ESTÉTICAS</span><span class="cap-w" data-s="10.12" data-e="10.40">E DE</span><span class="cap-w" data-s="10.40" data-e="10.94">PERFORMANCE,</span></div></div>
+      <div id="cg-09" class="clip cap-group" data-start="11.40" data-duration="1.04" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="11.42" data-e="11.50">E O</span><span class="cap-w" data-s="11.50" data-e="11.68">APP</span><span class="cap-w" data-s="11.68" data-e="12.42">CALCULA</span></div></div>
+      <div id="cg-10" class="clip cap-group" data-start="12.44" data-duration="1.48" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="12.44" data-e="12.96">QUANTO ELE</span><span class="cap-w" data-s="12.96" data-e="13.52">REALMENTE</span><span class="cap-w" data-s="13.52" data-e="13.90">VALE</span></div></div>
+      <div id="cg-11" class="clip cap-group" data-start="13.92" data-duration="1.02" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="13.92" data-e="14.46">CRUZANDO</span><span class="cap-w" data-s="14.46" data-e="14.56">A</span><span class="cap-w" data-s="14.56" data-e="14.92">FIPE</span></div></div>
+      <div id="cg-12" class="clip cap-group" data-start="14.94" data-duration="1.02" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="14.94" data-e="15.34">COM O</span><span class="cap-w" data-s="15.34" data-e="15.44">SEU</span><span class="cap-w" data-s="15.44" data-e="15.92">PROJETO.</span></div></div>
+
+      <div id="cg-13" class="clip cap-group" data-start="16.26" data-duration="1.36" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="16.28" data-e="16.88">ALÉM DISSO,</span><span class="cap-w" data-s="17.10" data-e="17.26">DÁ PRA</span><span class="cap-w" data-s="17.26" data-e="17.60">MONTAR</span></div></div>
+      <div id="cg-14" class="clip cap-group" data-start="17.62" data-duration="1.88" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="17.62" data-e="18.14">SUA GARAGEM</span><span class="cap-w" data-s="18.14" data-e="18.56">VIRTUAL</span><span class="cap-w" data-s="18.56" data-e="19.46">EM 3D,</span></div></div>
+      <div id="cg-15" class="clip cap-group" data-start="19.72" data-duration="1.04" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="19.74" data-e="20.18">ADICIONAR</span><span class="cap-w" data-s="20.18" data-e="20.36">SEUS</span><span class="cap-w" data-s="20.36" data-e="20.74">AMIGOS</span></div></div>
+      <div id="cg-16" class="clip cap-group" data-start="20.76" data-duration="1.72" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="20.76" data-e="21.48">E VISITAR</span><span class="cap-w" data-s="21.48" data-e="21.94">A GARAGEM</span><span class="cap-w" data-s="21.94" data-e="22.44">DA GALERA.</span></div></div>
+
+      <div id="cg-17" class="clip cap-group" data-start="22.74" data-duration="0.98" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="22.76" data-e="22.92">E NA</span><span class="cap-w" data-s="22.92" data-e="23.16">VERSÃO</span><span class="cap-w" data-s="23.16" data-e="23.68">PREMIUM,</span></div></div>
+      <div id="cg-18" class="clip cap-group" data-start="23.88" data-duration="1.24" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="23.90" data-e="24.00">VOCÊ</span><span class="cap-w" data-s="24.00" data-e="24.30">LANÇA</span><span class="cap-w" data-s="24.30" data-e="25.08">COMBUSTÍVEL,</span></div></div>
+      <div id="cg-19" class="clip cap-group" data-start="25.24" data-duration="1.80" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="25.26" data-e="25.94">ESTACIONAMENTO</span><span class="cap-w" data-s="25.94" data-e="26.26">E</span><span class="cap-w" data-s="26.26" data-e="27.02">MANUTENÇÕES</span></div></div>
+      <div id="cg-20" class="clip cap-group" data-start="27.04" data-duration="1.30" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="27.04" data-e="27.44">PRA TER</span><span class="cap-w" data-s="27.44" data-e="27.80">CONTROLE</span><span class="cap-w" data-s="27.80" data-e="28.32">REAL</span></div></div>
+      <div id="cg-21" class="clip cap-group" data-start="28.34" data-duration="1.96" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="28.34" data-e="28.92">DE QUANTO</span><span class="cap-w" data-s="28.92" data-e="29.58">O PROJETINHO</span><span class="cap-w" data-s="29.58" data-e="30.26">TÁ CUSTANDO.</span></div></div>
+
+      <div id="cg-22" class="clip cap-group" data-start="30.50" data-duration="1.26" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="30.52" data-e="31.06">CRIADO POR</span><span class="cap-w" data-s="31.06" data-e="31.72">GEARHEADS,</span></div></div>
+      <div id="cg-23" class="clip cap-group" data-start="31.82" data-duration="1.96" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="31.84" data-e="32.56">PRA QUEM VIVE</span><span class="cap-w" data-s="32.56" data-e="32.96">A CULTURA</span><span class="cap-w" data-s="32.96" data-e="33.74">AUTOMOTIVA.</span></div></div>
+      <div id="cg-24" class="clip cap-group" data-start="33.96" data-duration="1.38" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="33.98" data-e="34.34">E AÍ,</span><span class="cap-w" data-s="34.54" data-e="34.86">VAI FICAR</span><span class="cap-w" data-s="34.86" data-e="35.28">DE FORA?</span></div></div>
+      <div id="cg-25" class="clip cap-group" data-start="35.64" data-duration="2.58" data-track-index="0"><div class="cap-pill"><span class="cap-w" data-s="35.66" data-e="36.14">ACESSE</span><span class="cap-w" data-s="36.14" data-e="37.32">MEUCARRO.APP</span><span class="cap-w" data-s="37.32" data-e="38.12">AGORA!</span></div></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = document.querySelectorAll(".cap-group");
+
+    groups.forEach((group) => {
+      const start = parseFloat(group.dataset.start);
+      const dur = parseFloat(group.dataset.duration);
+      const end = start + dur;
+      const pill = group.querySelector(".cap-pill");
+
+      // Animate inner .cap-pill (never tween display/visibility on .clip!)
+      tl.fromTo(
+        pill,
+        { opacity: 0, y: 12, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power3.out" },
+        start
+      );
+
+      // Word-by-word active accent highlight (#FFC400 + gentle vertical pop, crisp spacing!)
+      const words = group.querySelectorAll(".cap-w");
+      words.forEach((w) => {
+        const ws = parseFloat(w.dataset.s);
+        const we = parseFloat(w.dataset.e);
+        tl.fromTo(
+          w,
+          { color: "rgba(247, 248, 252, 0.72)", y: 0, scale: 1 },
+          { color: "#FFC400", y: -3, scale: 1.03, duration: 0.08, ease: "power2.out" },
+          ws
+        );
+        tl.to(
+          w,
+          { color: "#F7F8FC", y: 0, scale: 1, duration: 0.1, ease: "power2.inOut" },
+          Math.max(ws + 0.09, we - 0.03)
+        );
+      });
+
+      const exitStart = Math.max(start + 0.15, end - 0.1);
+      tl.to(pill, { opacity: 0, y: -6, duration: 0.1, ease: "power2.in" }, exitStart);
+    });
+
+    window.__timelines["captions-track"] = tl;
+    tl.seek(0);
+  </script>
+</template>

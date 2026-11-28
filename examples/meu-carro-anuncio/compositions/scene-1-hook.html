@@ -1,0 +1,308 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Flat 2D shadow/glow backdrop behind the 3D stage (prevents Z-plane intersection!) */
+    #s1-shadow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #s1-phone-shadow {
+      position: absolute;
+      left: 318px;
+      top: 375px;
+      width: 444px;
+      height: 900px;
+      border-radius: 56px;
+      background: radial-gradient(ellipse at center, rgba(255, 196, 0, 0.3) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 80%);
+      filter: blur(36px);
+      opacity: 0;
+    }
+
+    /* Part A: 3D Bold Hook Typography (0.00s - 3.95s) */
+    #s1-hook-perspective {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      perspective: 1400px;
+    }
+
+    #s1-hook-stage {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 520px;
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    #s1-accent-bar {
+      width: 112px;
+      height: 8px;
+      border-radius: 99px;
+      background: #ffc400;
+      box-shadow: 0 0 28px rgba(255, 196, 0, 0.78);
+      margin-bottom: 34px;
+    }
+
+    .s1-line-wrap {
+      overflow: visible;
+      text-align: center;
+      transform-style: preserve-3d;
+    }
+
+    .s1-line {
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #f7f8fc;
+      text-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+
+    #s1-line-3 {
+      color: #ffc400;
+      font-size: 114px;
+      text-shadow:
+        0 0 42px rgba(255, 196, 0, 0.44),
+        0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Part B: 3D Phone Mockup Reveal with Print 3 (3.92s - 6.45s) */
+    #s1-phone-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #s1-phone-card {
+      position: absolute;
+      left: 306px;
+      top: 325px;
+      width: 468px;
+      height: 948px;
+      border-radius: 48px;
+      padding: 12px;
+      background: linear-gradient(145deg, #2f3346 0%, #14151e 48%, #2c291e 100%);
+      box-shadow:
+        0 38px 90px rgba(0, 0, 0, 0.84),
+        0 0 0 1.5px rgba(255, 196, 0, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.24);
+      transform-style: preserve-3d;
+    }
+
+    #s1-phone-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+
+    /* Single zoom wrapper keeps print-3 & golden value highlight 100% pixel-locked */
+    #s1-zoom-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 24%;
+    }
+
+    #s1-print-3 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #s1-value-glow {
+      position: absolute;
+      left: 16px;
+      top: 170px;
+      width: 412px;
+      height: 94px;
+      border-radius: 18px;
+      border: 3px solid rgba(255, 196, 0, 0.95);
+      background: linear-gradient(90deg, rgba(255, 196, 0, 0.16), rgba(255, 196, 0, 0.05));
+      box-shadow: 0 0 26px rgba(255, 196, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s1-glass-sheen {
+      position: absolute;
+      top: -120px;
+      left: -260px;
+      width: 240px;
+      height: 1250px;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-hook" data-width="1080" data-height="1920">
+    <div id="s1-shadow-layer" data-layout-ignore="true">
+      <div id="s1-phone-shadow"></div>
+    </div>
+
+    <!-- Part A: 3D Impact Headline -->
+    <div id="s1-hook-perspective" data-layout-allow-overflow="true">
+      <div id="s1-hook-stage">
+        <div id="s1-accent-bar" data-layout-ignore="true"></div>
+        <div class="s1-line-wrap">
+          <div id="s1-line-1" class="s1-line" data-var-text="hookLine1" data-layout-allow-safe-zone="true">FIPE</div>
+        </div>
+        <div class="s1-line-wrap">
+          <div id="s1-line-2" class="s1-line" data-var-text="hookLine2" data-layout-allow-safe-zone="true">NÃO PAGA</div>
+        </div>
+        <div class="s1-line-wrap">
+          <div id="s1-line-3" class="s1-line" data-var-text="hookLine3" data-layout-allow-safe-zone="true">PROJETO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: 3D Spin Reveal into Print 3 with Dynamic Zoom on Final Value -->
+    <div id="s1-phone-stage" data-layout-allow-overflow="true">
+      <div id="s1-phone-card">
+        <div id="s1-phone-viewport">
+          <div id="s1-zoom-wrap">
+            <img id="s1-print-3" src="assets/print-3.png" alt="Avaliação FIPE + upgrades meucarro.app" />
+            <div id="s1-value-glow" data-layout-ignore="true"></div>
+          </div>
+          <div id="s1-glass-sheen" data-layout-ignore="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 is ALREADY bold & readable (never black!): fast spring 3D punch-in on lines
+    tl.fromTo(
+      "#s1-hook-stage",
+      { rotationX: 14, rotationY: -10, z: -100, scale: 0.94, opacity: 1 },
+      { rotationX: 2, rotationY: -3, z: 0, scale: 1.0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" },
+      0
+    );
+
+    tl.fromTo(
+      "#s1-accent-bar",
+      { scaleX: 0.25, opacity: 0.8 },
+      { scaleX: 1, opacity: 1, duration: 0.34, ease: "expo.out" },
+      0
+    );
+
+    tl.fromTo(
+      "#s1-line-1",
+      { y: 18, rotationX: 22, opacity: 0.92 },
+      { y: 0, rotationX: 0, opacity: 1, duration: 0.3, ease: "back.out(1.5)" },
+      0
+    );
+    tl.fromTo(
+      "#s1-line-2",
+      { y: 24, rotationX: 28, opacity: 0.84 },
+      { y: 0, rotationX: 0, opacity: 1, duration: 0.34, ease: "back.out(1.5)" },
+      0.06
+    );
+    tl.fromTo(
+      "#s1-line-3",
+      { y: 34, rotationX: 34, scale: 0.9, opacity: 0.76 },
+      { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.65)" },
+      0.13
+    );
+
+    // Subtle continuous 3D parallax camera drift while speaker delivers hook (0.42s - 3.70s)
+    tl.to(
+      "#s1-hook-stage",
+      { rotationY: 7, rotationX: -3, scale: 1.04, duration: 3.28, ease: "sine.inOut" },
+      0.42
+    );
+
+    // Whip 3D exit right on the turn ("mas o meucarro.app conta!" at 3.98s)
+    tl.to(
+      "#s1-hook-stage",
+      { rotationY: 78, rotationX: -12, x: -180, z: -260, scale: 0.72, opacity: 0, duration: 0.26, ease: "power3.in" },
+      3.74
+    );
+
+    // 3D Spin Reveal of print-3.png right on "mas o meucarro.app conta!"
+    tl.fromTo(
+      "#s1-phone-stage",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.14, ease: "power2.out" },
+      3.92
+    );
+    tl.fromTo(
+      "#s1-phone-card",
+      { rotationY: -82, rotationX: 16, y: 90, z: -260, scale: 0.72 },
+      { rotationY: -7, rotationX: 4, y: 0, z: 0, scale: 1.0, duration: 0.5, ease: "back.out(1.35)" },
+      3.92
+    );
+    tl.fromTo(
+      "#s1-phone-shadow",
+      { opacity: 0, scale: 0.65, x: 40 },
+      { opacity: 0.92, scale: 1, x: 0, duration: 0.48, ease: "power3.out" },
+      3.92
+    );
+
+    // Dynamic Punch-In Zoom onto "Valor atual R$ 15.600,00" (100% unclipped margins, pixel-locked glow!)
+    tl.fromTo(
+      "#s1-zoom-wrap",
+      { scale: 1.0, x: 0, y: 0 },
+      { scale: 1.07, x: 10, y: 36, duration: 0.58, ease: "expo.out" },
+      4.46
+    );
+    tl.fromTo(
+      "#s1-value-glow",
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1.0, duration: 0.42, ease: "back.out(1.4)" },
+      4.52
+    );
+    tl.to(
+      "#s1-phone-card",
+      { rotationY: 8, rotationX: -2, y: 8, scale: 1.16, duration: 1.66, ease: "sine.inOut" },
+      4.46
+    );
+    tl.fromTo(
+      "#s1-glass-sheen",
+      { x: 0, rotation: 16, opacity: 0 },
+      { x: 960, rotation: 16, opacity: 0.85, duration: 0.72, ease: "power2.inOut" },
+      4.55
+    );
+
+    // Clean 3D twist out at end of Scene 1 (6.16s - 6.44s, zero overlap!)
+    tl.to(
+      "#s1-phone-card",
+      { rotationY: 72, scale: 0.84, x: -160, opacity: 0, duration: 0.26, ease: "power3.in" },
+      6.16
+    );
+    tl.to("#s1-phone-shadow", { opacity: 0, duration: 0.22, ease: "power2.in" }, 6.16);
+
+    window.__timelines["scene-1-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

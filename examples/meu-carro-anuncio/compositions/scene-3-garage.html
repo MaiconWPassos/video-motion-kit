@@ -1,0 +1,246 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+
+    #s3-shadow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #s3-shadow {
+      position: absolute;
+      left: 316px;
+      top: 375px;
+      width: 448px;
+      height: 910px;
+      border-radius: 56px;
+      background: radial-gradient(ellipse at center, rgba(64, 148, 255, 0.26) 0%, rgba(255, 196, 0, 0.16) 36%, rgba(0, 0, 0, 0.85) 68%, transparent 82%);
+      filter: blur(36px);
+      opacity: 0;
+    }
+
+    #s3-header {
+      position: absolute;
+      left: 160px;
+      width: 760px;
+      top: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+
+    #s3-title {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #f7f8fc;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+
+    #s3-title span {
+      color: #ffc400;
+    }
+
+    #s3-underline {
+      margin-top: 12px;
+      width: 96px;
+      height: 5px;
+      border-radius: 99px;
+      background: #ffc400;
+      box-shadow: 0 0 20px rgba(255, 196, 0, 0.75);
+    }
+
+    #s3-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    .s3-phone {
+      position: absolute;
+      left: 306px;
+      top: 325px;
+      width: 468px;
+      height: 948px;
+      border-radius: 48px;
+      padding: 12px;
+      background: linear-gradient(145deg, #2d3247 0%, #131520 50%, #2a2822 100%);
+      box-shadow:
+        0 38px 90px rgba(0, 0, 0, 0.85),
+        0 0 0 1.5px rgba(255, 196, 0, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.24);
+      transform-style: preserve-3d;
+    }
+
+    #s3-card-5 {
+      opacity: 0;
+    }
+
+    .s3-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #1c1d24;
+    }
+
+    .s3-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #s3-sheen-4,
+    #s3-sheen-5 {
+      position: absolute;
+      top: -120px;
+      left: -260px;
+      width: 240px;
+      height: 1250px;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-garage" data-width="1080" data-height="1920">
+    <div id="s3-shadow-layer" data-layout-ignore="true">
+      <div id="s3-shadow"></div>
+    </div>
+
+    <div id="s3-header">
+      <div id="s3-title" data-layout-allow-safe-zone="true">GARAGEM <span>3D</span></div>
+      <div id="s3-underline" data-layout-ignore="true"></div>
+    </div>
+
+    <div id="s3-stage" data-layout-allow-overflow="true">
+      <!-- Card 4: print-4.png (Garagem Virtual 3D) -->
+      <div id="s3-card-4" class="s3-phone">
+        <div class="s3-viewport">
+          <img id="s3-img-4" class="s3-img" src="assets/print-4.png" alt="Garagem virtual 3D no meucarro.app" />
+          <div id="s3-sheen-4" data-layout-ignore="true"></div>
+        </div>
+      </div>
+
+      <!-- Card 5: print-5.png (PRIVACY-MASKED Friends / Social screen) -->
+      <div id="s3-card-5" class="s3-phone">
+        <div class="s3-viewport">
+          <img id="s3-img-5" class="s3-img" src="assets/print-5.png" alt="Lista de amigos com privacidade protegida" />
+          <div id="s3-sheen-5" data-layout-ignore="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local scene clock: 0.00s = 16.10s abs, duration = 6.50s (ends 22.60s abs)
+
+    // Header entrance
+    tl.fromTo(
+      "#s3-title",
+      { opacity: 0, y: -22, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s3-underline",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.34, ease: "expo.out" },
+      0.08
+    );
+
+    // === BEAT 3A (0.00 - 3.42s): print-4.png 3D Automotive Pitch + Smooth Camera Pan & Zoom ===
+    tl.fromTo(
+      "#s3-card-4",
+      { rotationX: 28, rotationY: -26, y: 120, z: -240, scale: 0.82, opacity: 0 },
+      { rotationX: 10, rotationY: -10, y: 0, z: 0, scale: 1.02, opacity: 1, duration: 0.52, ease: "back.out(1.3)" },
+      0
+    );
+    tl.fromTo(
+      "#s3-shadow",
+      { opacity: 0, scale: 0.72 },
+      { opacity: 0.94, scale: 1, duration: 0.48, ease: "power3.out" },
+      0
+    );
+    tl.to(
+      "#s3-card-4",
+      { rotationX: 3, rotationY: 11, y: -14, scale: 1.05, duration: 2.86, ease: "sine.inOut" },
+      0.54
+    );
+    tl.fromTo(
+      "#s3-img-4",
+      { scale: 1.0, x: -12, y: 8 },
+      { scale: 1.32, x: 38, y: -44, duration: 3.05, ease: "power2.inOut" },
+      0.28
+    );
+    tl.fromTo(
+      "#s3-sheen-4",
+      { x: 0, rotation: 16, opacity: 0 },
+      { x: 960, rotation: 16, opacity: 0.75, duration: 0.9, ease: "power2.inOut" },
+      0.7
+    );
+
+    // === BEAT 3B (3.42 - 6.50s): 3D Spin Cut to print-5.png (Amigos — Privacy Masked) ===
+    tl.to(
+      "#s3-card-4",
+      { rotationY: 82, rotationX: -8, x: 340, z: -220, scale: 0.78, opacity: 0, duration: 0.34, ease: "power3.in" },
+      3.42
+    );
+    tl.fromTo(
+      "#s3-card-5",
+      { rotationY: -82, rotationX: 12, x: -340, z: -220, scale: 0.8, opacity: 0 },
+      { rotationY: -8, rotationX: 4, x: 0, z: 0, scale: 1.02, opacity: 1, duration: 0.48, ease: "back.out(1.35)" },
+      3.55
+    );
+    tl.to(
+      "#s3-card-5",
+      { rotationY: 9, rotationX: -2, y: -12, scale: 1.04, duration: 2.16, ease: "sine.inOut" },
+      4.05
+    );
+    tl.fromTo(
+      "#s3-img-5",
+      { scale: 1.0, y: 0 },
+      { scale: 1.1, y: -10, duration: 2.25, ease: "power2.inOut" },
+      3.85
+    );
+    tl.fromTo(
+      "#s3-sheen-5",
+      { x: 0, rotation: 16, opacity: 0 },
+      { x: 960, rotation: 16, opacity: 0.78, duration: 0.85, ease: "power2.inOut" },
+      4.15
+    );
+
+    // Clean 3D exit at end of Scene 3 (6.24s - 6.49s, zero overlap!)
+    tl.to(
+      "#s3-card-5",
+      { rotationY: 72, y: -90, scale: 0.84, opacity: 0, duration: 0.25, ease: "power3.in" },
+      6.24
+    );
+    tl.to("#s3-header", { opacity: 0, y: -18, duration: 0.22, ease: "power2.in" }, 6.24);
+    tl.to("#s3-shadow", { opacity: 0, duration: 0.22, ease: "power2.in" }, 6.24);
+
+    window.__timelines["scene-3-garage"] = tl;
+    tl.seek(0);
+  </script>
+</template>

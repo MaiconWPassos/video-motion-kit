@@ -1,0 +1,667 @@
+{
+  "language": "pt",
+  "duration": 38.426,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.82,
+      "text": "A Tabela FIPE não conta o que você já investiu no seu carro... mas o meucarro.app conta! Você"
+    },
+    {
+      "start": 6.82,
+      "end": 12.44,
+      "text": "cadastra seu carro, lança todas as melhorias estéticas e de performance, e o app calcula"
+    },
+    {
+      "start": 12.44,
+      "end": 15.88,
+      "text": "quanto ele realmente vale cruzando a FIPE com o seu projeto."
+    },
+    {
+      "start": 16.28,
+      "end": 21.58,
+      "text": "Além disso, dá pra montar sua garagem virtual em 3D, adicionar seus amigos e visitar a"
+    },
+    {
+      "start": 21.58,
+      "end": 27.02,
+      "text": "garagem da galera. E na versão Premium, você lança combustível, estacionamento e manutenções"
+    },
+    {
+      "start": 27.02,
+      "end": 32.56,
+      "text": "pra ter controle real de quanto o projetinho tá custando. Criado por gearheads, pra quem vive"
+    },
+    {
+      "start": 32.56,
+      "end": 38.04,
+      "text": "a cultura automotiva. E aí, vai ficar de fora? Acesse meu carro.app agora!"
+    }
+  ],
+  "words": [
+    {
+      "id": "w0",
+      "text": "A",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "id": "w1",
+      "text": "Tabela",
+      "start": 0.14,
+      "end": 0.44
+    },
+    {
+      "id": "w2",
+      "text": "FIPE",
+      "start": 0.44,
+      "end": 0.84
+    },
+    {
+      "id": "w3",
+      "text": "não",
+      "start": 0.84,
+      "end": 1.2
+    },
+    {
+      "id": "w4",
+      "text": "conta",
+      "start": 1.2,
+      "end": 1.68
+    },
+    {
+      "id": "w5",
+      "text": "o",
+      "start": 1.68,
+      "end": 1.78
+    },
+    {
+      "id": "w6",
+      "text": "que",
+      "start": 1.78,
+      "end": 1.88
+    },
+    {
+      "id": "w7",
+      "text": "você",
+      "start": 1.88,
+      "end": 2.14
+    },
+    {
+      "id": "w8",
+      "text": "já",
+      "start": 2.14,
+      "end": 2.46
+    },
+    {
+      "id": "w9",
+      "text": "investiu",
+      "start": 2.46,
+      "end": 2.94
+    },
+    {
+      "id": "w10",
+      "text": "no",
+      "start": 2.94,
+      "end": 3.04
+    },
+    {
+      "id": "w11",
+      "text": "seu",
+      "start": 3.04,
+      "end": 3.18
+    },
+    {
+      "id": "w12",
+      "text": "carro...",
+      "start": 3.18,
+      "end": 4.0
+    },
+    {
+      "id": "w13",
+      "text": "mas",
+      "start": 4.0,
+      "end": 4.18
+    },
+    {
+      "id": "w14",
+      "text": "o",
+      "start": 4.18,
+      "end": 4.32
+    },
+    {
+      "id": "w15",
+      "text": "meucarro",
+      "start": 4.32,
+      "end": 4.98
+    },
+    {
+      "id": "w16",
+      "text": ".app",
+      "start": 4.98,
+      "end": 5.42
+    },
+    {
+      "id": "w17",
+      "text": "conta!",
+      "start": 5.42,
+      "end": 6.06
+    },
+    {
+      "id": "w18",
+      "text": "Você",
+      "start": 6.64,
+      "end": 6.82
+    },
+    {
+      "id": "w19",
+      "text": "cadastra",
+      "start": 6.82,
+      "end": 7.3
+    },
+    {
+      "id": "w20",
+      "text": "seu",
+      "start": 7.3,
+      "end": 7.48
+    },
+    {
+      "id": "w21",
+      "text": "carro,",
+      "start": 7.48,
+      "end": 7.9
+    },
+    {
+      "id": "w22",
+      "text": "lança",
+      "start": 8.12,
+      "end": 8.4
+    },
+    {
+      "id": "w23",
+      "text": "todas",
+      "start": 8.4,
+      "end": 8.76
+    },
+    {
+      "id": "w24",
+      "text": "as",
+      "start": 8.76,
+      "end": 9.02
+    },
+    {
+      "id": "w25",
+      "text": "melhorias",
+      "start": 9.02,
+      "end": 9.46
+    },
+    {
+      "id": "w26",
+      "text": "estéticas",
+      "start": 9.46,
+      "end": 10.12
+    },
+    {
+      "id": "w27",
+      "text": "e",
+      "start": 10.12,
+      "end": 10.28
+    },
+    {
+      "id": "w28",
+      "text": "de",
+      "start": 10.28,
+      "end": 10.4
+    },
+    {
+      "id": "w29",
+      "text": "performance,",
+      "start": 10.4,
+      "end": 10.88
+    },
+    {
+      "id": "w30",
+      "text": "e",
+      "start": 11.42,
+      "end": 11.44
+    },
+    {
+      "id": "w31",
+      "text": "o",
+      "start": 11.44,
+      "end": 11.5
+    },
+    {
+      "id": "w32",
+      "text": "app",
+      "start": 11.5,
+      "end": 11.68
+    },
+    {
+      "id": "w33",
+      "text": "calcula",
+      "start": 11.68,
+      "end": 12.44
+    },
+    {
+      "id": "w34",
+      "text": "quanto",
+      "start": 12.44,
+      "end": 12.72
+    },
+    {
+      "id": "w35",
+      "text": "ele",
+      "start": 12.72,
+      "end": 12.96
+    },
+    {
+      "id": "w36",
+      "text": "realmente",
+      "start": 12.96,
+      "end": 13.52
+    },
+    {
+      "id": "w37",
+      "text": "vale",
+      "start": 13.52,
+      "end": 13.92
+    },
+    {
+      "id": "w38",
+      "text": "cruzando",
+      "start": 13.92,
+      "end": 14.46
+    },
+    {
+      "id": "w39",
+      "text": "a",
+      "start": 14.46,
+      "end": 14.56
+    },
+    {
+      "id": "w40",
+      "text": "FIPE",
+      "start": 14.56,
+      "end": 14.94
+    },
+    {
+      "id": "w41",
+      "text": "com",
+      "start": 14.94,
+      "end": 15.18
+    },
+    {
+      "id": "w42",
+      "text": "o",
+      "start": 15.18,
+      "end": 15.34
+    },
+    {
+      "id": "w43",
+      "text": "seu",
+      "start": 15.34,
+      "end": 15.44
+    },
+    {
+      "id": "w44",
+      "text": "projeto.",
+      "start": 15.44,
+      "end": 15.88
+    },
+    {
+      "id": "w45",
+      "text": "Além",
+      "start": 16.28,
+      "end": 16.48
+    },
+    {
+      "id": "w46",
+      "text": "disso,",
+      "start": 16.48,
+      "end": 16.88
+    },
+    {
+      "id": "w47",
+      "text": "dá",
+      "start": 17.1,
+      "end": 17.14
+    },
+    {
+      "id": "w48",
+      "text": "pra",
+      "start": 17.14,
+      "end": 17.26
+    },
+    {
+      "id": "w49",
+      "text": "montar",
+      "start": 17.26,
+      "end": 17.62
+    },
+    {
+      "id": "w50",
+      "text": "sua",
+      "start": 17.62,
+      "end": 17.76
+    },
+    {
+      "id": "w51",
+      "text": "garagem",
+      "start": 17.76,
+      "end": 18.14
+    },
+    {
+      "id": "w52",
+      "text": "virtual",
+      "start": 18.14,
+      "end": 18.56
+    },
+    {
+      "id": "w53",
+      "text": "em",
+      "start": 18.56,
+      "end": 18.8
+    },
+    {
+      "id": "w54",
+      "text": "3D,",
+      "start": 18.8,
+      "end": 19.44
+    },
+    {
+      "id": "w55",
+      "text": "adicionar",
+      "start": 19.74,
+      "end": 20.18
+    },
+    {
+      "id": "w56",
+      "text": "seus",
+      "start": 20.18,
+      "end": 20.36
+    },
+    {
+      "id": "w57",
+      "text": "amigos",
+      "start": 20.36,
+      "end": 20.74
+    },
+    {
+      "id": "w58",
+      "text": "e",
+      "start": 20.74,
+      "end": 21.06
+    },
+    {
+      "id": "w59",
+      "text": "visitar",
+      "start": 21.06,
+      "end": 21.48
+    },
+    {
+      "id": "w60",
+      "text": "a",
+      "start": 21.48,
+      "end": 21.58
+    },
+    {
+      "id": "w61",
+      "text": "garagem",
+      "start": 21.58,
+      "end": 21.94
+    },
+    {
+      "id": "w62",
+      "text": "da",
+      "start": 21.94,
+      "end": 22.02
+    },
+    {
+      "id": "w63",
+      "text": "galera.",
+      "start": 22.02,
+      "end": 22.4
+    },
+    {
+      "id": "w64",
+      "text": "E",
+      "start": 22.76,
+      "end": 22.86
+    },
+    {
+      "id": "w65",
+      "text": "na",
+      "start": 22.86,
+      "end": 22.92
+    },
+    {
+      "id": "w66",
+      "text": "versão",
+      "start": 22.92,
+      "end": 23.16
+    },
+    {
+      "id": "w67",
+      "text": "Premium,",
+      "start": 23.16,
+      "end": 23.64
+    },
+    {
+      "id": "w68",
+      "text": "você",
+      "start": 23.9,
+      "end": 24.0
+    },
+    {
+      "id": "w69",
+      "text": "lança",
+      "start": 24.0,
+      "end": 24.3
+    },
+    {
+      "id": "w70",
+      "text": "combustível,",
+      "start": 24.3,
+      "end": 25.06
+    },
+    {
+      "id": "w71",
+      "text": "estacionamento",
+      "start": 25.26,
+      "end": 25.94
+    },
+    {
+      "id": "w72",
+      "text": "e",
+      "start": 25.94,
+      "end": 26.26
+    },
+    {
+      "id": "w73",
+      "text": "manutenções",
+      "start": 26.26,
+      "end": 27.02
+    },
+    {
+      "id": "w74",
+      "text": "pra",
+      "start": 27.02,
+      "end": 27.3
+    },
+    {
+      "id": "w75",
+      "text": "ter",
+      "start": 27.3,
+      "end": 27.44
+    },
+    {
+      "id": "w76",
+      "text": "controle",
+      "start": 27.44,
+      "end": 27.8
+    },
+    {
+      "id": "w77",
+      "text": "real",
+      "start": 27.8,
+      "end": 28.32
+    },
+    {
+      "id": "w78",
+      "text": "de",
+      "start": 28.32,
+      "end": 28.56
+    },
+    {
+      "id": "w79",
+      "text": "quanto",
+      "start": 28.56,
+      "end": 28.92
+    },
+    {
+      "id": "w80",
+      "text": "o",
+      "start": 28.92,
+      "end": 29.1
+    },
+    {
+      "id": "w81",
+      "text": "projetinho",
+      "start": 29.1,
+      "end": 29.58
+    },
+    {
+      "id": "w82",
+      "text": "tá",
+      "start": 29.58,
+      "end": 29.76
+    },
+    {
+      "id": "w83",
+      "text": "custando.",
+      "start": 29.76,
+      "end": 30.24
+    },
+    {
+      "id": "w84",
+      "text": "Criado",
+      "start": 30.52,
+      "end": 30.86
+    },
+    {
+      "id": "w85",
+      "text": "por",
+      "start": 30.86,
+      "end": 31.06
+    },
+    {
+      "id": "w86",
+      "text": "gearheads,",
+      "start": 31.06,
+      "end": 31.7
+    },
+    {
+      "id": "w87",
+      "text": "pra",
+      "start": 31.84,
+      "end": 31.96
+    },
+    {
+      "id": "w88",
+      "text": "quem",
+      "start": 31.96,
+      "end": 32.16
+    },
+    {
+      "id": "w89",
+      "text": "vive",
+      "start": 32.16,
+      "end": 32.56
+    },
+    {
+      "id": "w90",
+      "text": "a",
+      "start": 32.56,
+      "end": 32.7
+    },
+    {
+      "id": "w91",
+      "text": "cultura",
+      "start": 32.7,
+      "end": 32.96
+    },
+    {
+      "id": "w92",
+      "text": "automotiva.",
+      "start": 32.96,
+      "end": 33.72
+    },
+    {
+      "id": "w93",
+      "text": "E",
+      "start": 33.98,
+      "end": 34.14
+    },
+    {
+      "id": "w94",
+      "text": "aí,",
+      "start": 34.14,
+      "end": 34.32
+    },
+    {
+      "id": "w95",
+      "text": "vai",
+      "start": 34.54,
+      "end": 34.66
+    },
+    {
+      "id": "w96",
+      "text": "ficar",
+      "start": 34.66,
+      "end": 34.86
+    },
+    {
+      "id": "w97",
+      "text": "de",
+      "start": 34.86,
+      "end": 34.96
+    },
+    {
+      "id": "w98",
+      "text": "fora?",
+      "start": 34.96,
+      "end": 35.24
+    },
+    {
+      "id": "w99",
+      "text": "Acesse",
+      "start": 35.66,
+      "end": 36.14
+    },
+    {
+      "id": "w100",
+      "text": "meu",
+      "start": 36.14,
+      "end": 36.4
+    },
+    {
+      "id": "w101",
+      "text": "carro",
+      "start": 36.4,
+      "end": 36.76
+    },
+    {
+      "id": "w102",
+      "text": ".app",
+      "start": 36.76,
+      "end": 37.32
+    },
+    {
+      "id": "w103",
+      "text": "agora!",
+      "start": 37.32,
+      "end": 38.04
+    }
+  ]
+}

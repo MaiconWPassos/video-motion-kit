@@ -1,0 +1,224 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+
+    #s5-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 680px 520px at 50% 44%, rgba(255, 196, 0, 0.16) 0%, rgba(255, 196, 0, 0.04) 44%, transparent 72%),
+        rgba(11, 11, 15, 0.84);
+    }
+
+    #s5-logo-halo {
+      position: absolute;
+      left: 250px;
+      top: 660px;
+      width: 580px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 196, 0, 0.3) 0%, transparent 72%);
+      filter: blur(30px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #s5-perspective {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      perspective: 1400px;
+    }
+
+    /* Centered CTA Stack strictly inside Safe Zone (x center = 540, y = 580..1200) */
+    #s5-stack {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 560px;
+      height: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    #s5-logo-wrap {
+      position: relative;
+      width: 560px;
+      height: 142px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    #s5-logo {
+      width: 560px;
+      height: 142px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.72));
+    }
+
+    #s5-url-wrap {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #s5-url {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffc400;
+      text-shadow:
+        0 0 32px rgba(255, 196, 0, 0.45),
+        0 10px 28px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+
+    #s5-url-line {
+      margin-top: 14px;
+      width: 280px;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #ffc400, transparent);
+    }
+
+    /* Minimalist Animated Downward Arrow (Safe Zone: y ~ 1030-1180, well above bottom 20% = 1536px) */
+    #s5-arrow-wrap {
+      margin-top: 62px;
+      width: 84px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s5-chevron {
+      display: block;
+      margin-top: -12px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5-cta" data-width="1080" data-height="1920">
+    <div id="s5-backdrop" data-layout-ignore="true"></div>
+    <div id="s5-logo-halo" data-layout-ignore="true"></div>
+
+    <div id="s5-perspective" data-layout-allow-overflow="true">
+      <div id="s5-stack">
+        <div id="s5-logo-wrap">
+          <img id="s5-logo" src="assets/logo-dark.png" alt="Logo oficial meucarro.app" />
+        </div>
+
+        <div id="s5-url-wrap">
+          <div id="s5-url" data-var-text="ctaUrl" data-layout-allow-safe-zone="true">meucarro.app</div>
+          <div id="s5-url-line" data-layout-ignore="true"></div>
+        </div>
+
+        <div id="s5-arrow-wrap" data-layout-ignore="true">
+          <svg id="s5-chev-1" class="s5-chevron" width="60" height="36" viewBox="0 0 60 36" fill="none">
+            <path d="M8 8L30 28L52 8" stroke="#FFC400" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg id="s5-chev-2" class="s5-chevron" width="60" height="36" viewBox="0 0 60 36" fill="none">
+            <path d="M8 8L30 28L52 8" stroke="#FFC400" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg id="s5-chev-3" class="s5-chevron" width="60" height="36" viewBox="0 0 60 36" fill="none">
+            <path d="M8 8L30 28L52 8" stroke="#FFC400" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-backdrop", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+
+    // Official Logo emerges in bold centered 3D scale with spring physics
+    tl.fromTo(
+      "#s5-logo-wrap",
+      { opacity: 0, scale: 0.48, rotationX: 30, rotationY: -18, z: -260, y: 40 },
+      { opacity: 1, scale: 1.0, rotationX: 0, rotationY: 0, z: 0, y: 0, duration: 0.68, ease: "back.out(1.45)" },
+      0.06
+    );
+    tl.fromTo(
+      "#s5-logo-halo",
+      { opacity: 0, scale: 0.5 },
+      { opacity: 1, scale: 1.08, duration: 0.85, ease: "power3.out" },
+      0.1
+    );
+
+    // Subtle continuous 3D automotive breathing tilt on logo
+    tl.to(
+      "#s5-logo-wrap",
+      { rotationY: 7, rotationX: -3, scale: 1.03, duration: 2.75, ease: "sine.inOut" },
+      0.78
+    );
+    tl.to(
+      "#s5-logo-wrap",
+      { rotationY: -5, rotationX: 2, scale: 1.07, duration: 1.78, ease: "sine.inOut" },
+      3.56
+    );
+    tl.to(
+      "#s5-logo-wrap",
+      { rotationY: 0, rotationX: 0, scale: 1.04, duration: 2.6, ease: "sine.inOut" },
+      5.38
+    );
+
+    // Clean "meucarro.app" text enters cleanly & pulses on CTA
+    tl.fromTo(
+      "#s5-url",
+      { opacity: 0, y: 26, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+      1.6
+    );
+    tl.fromTo(
+      "#s5-url-line",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.45, ease: "expo.out" },
+      1.75
+    );
+
+    tl.to("#s5-url", { scale: 1.1, duration: 0.28, ease: "back.out(1.8)" }, 5.31);
+    tl.to("#s5-url", { scale: 1.03, duration: 0.45, ease: "power2.out" }, 5.62);
+
+    // Minimalist Animated Downward Arrow appears cleanly & cascades down in rhythmic pulses
+    tl.fromTo(
+      "#s5-arrow-wrap",
+      { opacity: 0, y: -18 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.5)" },
+      3.6
+    );
+
+    const pulseStarts = [4.0, 4.8, 5.6, 6.4, 7.2];
+    pulseStarts.forEach((t) => {
+      tl.fromTo("#s5-arrow-wrap", { y: 0 }, { y: 18, duration: 0.36, ease: "power2.inOut" }, t);
+      tl.to("#s5-arrow-wrap", { y: 0, duration: 0.36, ease: "power2.out" }, t + 0.38);
+
+      tl.fromTo("#s5-chev-1", { opacity: 0.35 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, t);
+      tl.to("#s5-chev-1", { opacity: 0.35, duration: 0.26, ease: "power2.in" }, t + 0.24);
+
+      tl.fromTo("#s5-chev-2", { opacity: 0.35 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, t + 0.12);
+      tl.to("#s5-chev-2", { opacity: 0.35, duration: 0.26, ease: "power2.in" }, t + 0.36);
+
+      tl.fromTo("#s5-chev-3", { opacity: 0.35 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, t + 0.24);
+      tl.to("#s5-chev-3", { opacity: 0.45, duration: 0.26, ease: "power2.in" }, t + 0.48);
+    });
+
+    window.__timelines["scene-5-cta"] = tl;
+    tl.seek(0);
+  </script>
+</template>

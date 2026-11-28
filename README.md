@@ -74,6 +74,18 @@ bash ./skills/video-motion-kit/scripts/install-kit.sh --scope global --target-di
 
 ---
 
+## Exemplo real gerado com este kit (`meucarro.app`)
+
+O repositório já inclui um projeto completo e pronto para rodar em [`examples/meu-carro-anuncio/`](examples/meu-carro-anuncio/) — anúncio vertical **9:16 (1080×1920, 60fps, 38,5s)** criado seguindo exatamente o playbook do `video-motion-kit` (**0 erros e 0 avisos** no `hyperframes check`, privacidade mascarada no asset e áudio sincronizado palavra por palavra):
+
+![Preview do anúncio vertical meucarro.app](./examples/meu-carro-anuncio/preview-frames.jpg)
+
+- **MP4 renderizado:** [`examples/meu-carro-anuncio/renders/meucarro-anuncio-9x16-60fps.mp4`](examples/meu-carro-anuncio/renders/meucarro-anuncio-9x16-60fps.mp4)
+- **Código editável (HyperFrames + GSAP 3D):** [`examples/meu-carro-anuncio/index.html`](examples/meu-carro-anuncio/index.html) e [`examples/meu-carro-anuncio/compositions/`](examples/meu-carro-anuncio/compositions/)
+- **Detalhes completos e comandos para re-renderizar:** [`examples/meu-carro-anuncio/README.md`](examples/meu-carro-anuncio/README.md)
+
+---
+
 ## Como organizar os artefatos em um novo projeto
 
 Antes de rodar o prompt no agente, organize os arquivos brutos do projeto assim (evite espaços, acentos ou extensões duplas como `.mp3.mp3`):
@@ -158,6 +170,17 @@ Ajuste e gere novos snapshots antes de renderizar:
 video-motion-kit/
 ├── README.md
 ├── LICENSE
+├── examples/
+│   └── meu-carro-anuncio/                        # Exemplo real 9:16 60fps (código + assets mascarados + MP4)
+│       ├── README.md
+│       ├── REVIEW.md
+│       ├── preview-frames.jpg
+│       ├── hyperframes.json
+│       ├── index.html
+│       ├── transcript_words.json
+│       ├── assets/
+│       ├── compositions/
+│       └── renders/meucarro-anuncio-9x16-60fps.mp4
 └── skills/
     └── video-motion-kit/
         ├── SKILL.md                              # Skill única (ponto de entrada)

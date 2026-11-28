@@ -1,0 +1,326 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Flat 2D shadow backdrop behind the 3D stage (zero Z-plane clipping!) */
+    #s2-shadow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #s2-shadow {
+      position: absolute;
+      left: 316px;
+      top: 375px;
+      width: 448px;
+      height: 910px;
+      border-radius: 56px;
+      background: radial-gradient(ellipse at center, rgba(255, 196, 0, 0.26) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 80%);
+      filter: blur(36px);
+      opacity: 0;
+    }
+
+    /* Minimal Top Impact Phrase (centered at x=540, well inside safe zone) */
+    #s2-header {
+      position: absolute;
+      left: 160px;
+      width: 760px;
+      top: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+
+    #s2-title {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #f7f8fc;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+
+    #s2-title span {
+      color: #ffc400;
+    }
+
+    #s2-underline {
+      margin-top: 12px;
+      width: 96px;
+      height: 5px;
+      border-radius: 99px;
+      background: #ffc400;
+      box-shadow: 0 0 20px rgba(255, 196, 0, 0.75);
+    }
+
+    /* 3D Phone Stage */
+    #s2-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    .s2-phone {
+      position: absolute;
+      left: 306px;
+      top: 325px;
+      width: 468px;
+      height: 948px;
+      border-radius: 48px;
+      padding: 12px;
+      background: linear-gradient(145deg, #2f3346 0%, #14151e 48%, #2c291e 100%);
+      box-shadow:
+        0 38px 90px rgba(0, 0, 0, 0.84),
+        0 0 0 1.5px rgba(255, 196, 0, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.24);
+      transform-style: preserve-3d;
+    }
+
+    #s2-card-2,
+    #s2-card-3 {
+      opacity: 0;
+    }
+
+    .s2-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+
+    .s2-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #s2-p3-zoom {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 26%;
+    }
+
+    /* Pixel-locked subtle luminous highlights on Print 3 valuation numbers */
+    #s2-p3-glow-total {
+      position: absolute;
+      left: 16px;
+      top: 170px;
+      width: 412px;
+      height: 92px;
+      border-radius: 16px;
+      border: 2.5px solid rgba(255, 196, 0, 0.94);
+      background: rgba(255, 196, 0, 0.13);
+      box-shadow: 0 0 26px rgba(255, 196, 0, 0.52);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s2-p3-glow-fipe {
+      position: absolute;
+      left: 16px;
+      top: 312px;
+      width: 412px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 196, 0, 0.82);
+      background: rgba(255, 196, 0, 0.1);
+      box-shadow: 0 0 20px rgba(255, 196, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s2-p3-sheen {
+      position: absolute;
+      top: -120px;
+      left: -260px;
+      width: 240px;
+      height: 1250px;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-fipe" data-width="1080" data-height="1920">
+    <div id="s2-shadow-layer" data-layout-ignore="true">
+      <div id="s2-shadow"></div>
+    </div>
+
+    <div id="s2-header">
+      <div id="s2-title" data-layout-allow-safe-zone="true">FIPE <span>+</span> UPGRADES</div>
+      <div id="s2-underline" data-layout-ignore="true"></div>
+    </div>
+
+    <div id="s2-stage" data-layout-allow-overflow="true">
+      <!-- Card 1: print-1.png (Home / Cadastro) -->
+      <div id="s2-card-1" class="s2-phone">
+        <div class="s2-viewport">
+          <img id="s2-img-1" class="s2-img" src="assets/print-1.png" alt="Home do meucarro.app" />
+        </div>
+      </div>
+
+      <!-- Card 2: print-2.png (Melhorias estéticas e de performance) -->
+      <div id="s2-card-2" class="s2-phone">
+        <div class="s2-viewport">
+          <img id="s2-img-2" class="s2-img" src="assets/print-2.png" alt="Lista de melhorias no meucarro.app" />
+        </div>
+      </div>
+
+      <!-- Card 3: print-3.png (Avaliação FIPE + Upgrades) -->
+      <div id="s2-card-3" class="s2-phone">
+        <div class="s2-viewport">
+          <div id="s2-p3-zoom">
+            <img id="s2-img-3" class="s2-img" src="assets/print-3.png" alt="Avaliação FIPE mais upgrades" />
+            <div id="s2-p3-glow-total" data-layout-ignore="true"></div>
+            <div id="s2-p3-glow-fipe" data-layout-ignore="true"></div>
+          </div>
+          <div id="s2-p3-sheen" data-layout-ignore="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local scene clock: 0.00s = 6.45s abs, duration = 9.65s (ends 16.10s abs)
+
+    // Header lands crisp
+    tl.fromTo(
+      "#s2-title",
+      { opacity: 0, y: -22, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s2-underline",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.34, ease: "expo.out" },
+      0.08
+    );
+
+    // === BEAT 2A (0.00 - 1.48s): print-1.png enters with 3D swing + subtle zoom ===
+    tl.fromTo(
+      "#s2-card-1",
+      { rotationY: -68, rotationX: 14, x: 200, z: -200, scale: 0.8, opacity: 0 },
+      { rotationY: 11, rotationX: 4, x: 0, z: 0, scale: 1.0, opacity: 1, duration: 0.44, ease: "back.out(1.3)" },
+      0
+    );
+    tl.fromTo(
+      "#s2-shadow",
+      { opacity: 0, scale: 0.72 },
+      { opacity: 0.9, scale: 1, duration: 0.4, ease: "power3.out" },
+      0
+    );
+    tl.to(
+      "#s2-card-1",
+      { rotationY: -6, rotationX: 2, y: -10, duration: 1.0, ease: "sine.inOut" },
+      0.45
+    );
+    tl.fromTo(
+      "#s2-img-1",
+      { scale: 1.0, y: 0 },
+      { scale: 1.08, y: -26, duration: 1.35, ease: "power2.inOut" },
+      0.1
+    );
+
+    // === BEAT 2B (1.48 - 4.66s): 3D Perspective Swap print-1 -> print-2 ===
+    tl.to(
+      "#s2-card-1",
+      { rotationY: -76, rotationX: -8, x: -340, z: -220, scale: 0.78, opacity: 0, duration: 0.34, ease: "power3.in" },
+      1.48
+    );
+    tl.fromTo(
+      "#s2-card-2",
+      { rotationY: 76, rotationX: 12, x: 340, z: -220, scale: 0.8, opacity: 0 },
+      { rotationY: -10, rotationX: 5, x: 0, z: 0, scale: 1.0, opacity: 1, duration: 0.48, ease: "back.out(1.3)" },
+      1.6
+    );
+    tl.to(
+      "#s2-card-2",
+      { rotationY: 11, rotationX: -3, y: -14, scale: 1.03, duration: 2.54, ease: "sine.inOut" },
+      2.1
+    );
+    tl.fromTo(
+      "#s2-img-2",
+      { scale: 1.0, y: 0 },
+      { scale: 1.12, y: -40, duration: 2.7, ease: "power2.inOut" },
+      1.85
+    );
+
+    // === BEAT 2C (4.66 - 9.65s): 3D Spin Swap print-2 -> print-3 with Pixel-Locked Golden Glow ===
+    tl.to(
+      "#s2-card-2",
+      { rotationY: 78, rotationX: -8, x: 340, z: -220, scale: 0.78, opacity: 0, duration: 0.34, ease: "power3.in" },
+      4.66
+    );
+    tl.fromTo(
+      "#s2-card-3",
+      { rotationY: -80, rotationX: 14, x: -320, z: -240, scale: 0.8, opacity: 0 },
+      { rotationY: 8, rotationX: 4, x: 0, z: 0, scale: 1.02, opacity: 1, duration: 0.5, ease: "back.out(1.35)" },
+      4.8
+    );
+    tl.to(
+      "#s2-card-3",
+      { rotationY: -9, rotationX: -2, y: -14, scale: 1.04, duration: 4.02, ease: "sine.inOut" },
+      5.32
+    );
+    tl.fromTo(
+      "#s2-p3-zoom",
+      { scale: 1.0, y: 0 },
+      { scale: 1.11, y: 20, duration: 2.3, ease: "power2.out" },
+      5.25
+    );
+
+    // Luminous highlights land right on "quanto ele realmente vale" (6.05s) & "cruzando a FIPE" (7.65s)
+    tl.fromTo(
+      "#s2-p3-glow-total",
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1.0, duration: 0.42, ease: "back.out(1.4)" },
+      6.05
+    );
+    tl.fromTo(
+      "#s2-p3-glow-fipe",
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1.0, duration: 0.42, ease: "back.out(1.4)" },
+      7.65
+    );
+    tl.fromTo(
+      "#s2-p3-sheen",
+      { x: 0, rotation: 16, opacity: 0 },
+      { x: 960, rotation: 16, opacity: 0.82, duration: 0.85, ease: "power2.inOut" },
+      6.1
+    );
+
+    // Exit cleanly at end of Scene 2 (9.38s - 9.64s, zero overlap!)
+    tl.to(
+      "#s2-card-3",
+      { rotationY: -74, x: -240, scale: 0.82, opacity: 0, duration: 0.26, ease: "power3.in" },
+      9.38
+    );
+    tl.to("#s2-header", { opacity: 0, y: -18, duration: 0.22, ease: "power2.in" }, 9.38);
+    tl.to("#s2-shadow", { opacity: 0, duration: 0.22, ease: "power2.in" }, 9.38);
+
+    window.__timelines["scene-2-fipe"] = tl;
+    tl.seek(0);
+  </script>
+</template>

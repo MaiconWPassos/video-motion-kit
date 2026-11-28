@@ -1,0 +1,149 @@
+---
+name: blender-3d-motion
+description: >-
+  Build procedural 3D motion graphics films from code using headless Blender Python
+  (Cycles GPU/CPU), HTML/Puppeteer interface textures, HTML Canvas dynamic comps,
+  a single shared timeline.py, Python-synthesized audio, and FFmpeg assembly.
+  Use ONLY when the user explicitly asks for Blender, Cycles, 3D raytraced/path-traced
+  Blender scenes, or the Nate Herk / rari Motion Engineering Blender pipeline.
+  Do NOT trigger for standard HTML/CSS/GSAP HyperFrames videos, talking-head edits,
+  or web motion reels — keep using hyperframes, short-form-edit, edit-video, or
+  motion-showreel for those.
+---
+
+# Blender 3D Motion Graphics From Code
+
+Adapted from Nate Herk's *"Claude + Blender: Make 3D Motion Graphics From Code"*
+(AI Automation Society, based on rari `@0xwhrrari`'s Motion Engineering workflow)
+for Antigravity without altering or overriding any `hyperframes` or `herk-edit-kit`
+skills.
+
+## Scope & Coexistence
+
+- **Use this skill** for headless Blender (`blender -b`) procedural 3D films where
+  Python constructs geometry, glass panels, cameras, lighting, and per-frame keyframes.
+- **Do not use this skill** when the task targets HyperFrames HTML/GSAP compositions
+  (`hyperframes`, `short-form-edit`, `motion-showreel`). Its discipline — single
+  timeline file, contact sheets before full render, and `-1 dB` true-peak audio
+  checks — may be borrowed as general engineering hygiene without replacing
+  HyperFrames workflows.
+
+## Prerequisites Check
+
+Verify before scaffolding a Blender project (report missing items before starting
+a full render):
+
+- **Blender 5+** (installed or portable binary accessible via `blender -b --version`)
+- **Node.js + Puppeteer** (`npm i puppeteer`) for rendering HTML interfaces / canvas comps
+- **Python 3** with `numpy`, `scipy`, and `pedalboard` (use a project venv per
+  `managing-python-dependencies`)
+- **FFmpeg (full build)** — minimal builds miss filters such as `vignette`
+- **GPU (recommended)**: NVIDIA GPU with Cycles OptiX/CUDA; CPU works but is much slower
+- **Disk space**: confirm sufficient free space on the target drive before rendering
+  PNG frame sequences (relocate temp/output folders off tight system drives)
+
+## Architecture: Single Shared Timeline
+
+Everything reads from one source of truth: **`timeline.py`**. It holds every UI
+button position (in pixels), event time, animation pose, camera shot, and sound hit
+so visuals, 3D motion, and audio lock to the exact frame.
+
+| Piece | Tool | Output |
+| --- | --- | --- |
+| Timeline | `timeline.py` | Layout coordinates, event timestamps, hops/poses, camera shots, sound cues |
+| Interface | HTML + Puppeteer (`build_ui.py`, `render_ui.js`, `src/ui.html`) | High-res workspace texture (e.g., `3840x2160`) |
+| Comp | HTML Canvas (`src/comp.html`) | Dynamic artwork/title card built one PNG per frame |
+| 3D World | Headless Blender Python (`scene.py`, `gpu.py`, `render.py`, `render_chunks.sh`) | Glass slabs, 3D hero, camera, lights, falling/animated panels |
+| Sound | Python (`sound.py` with `numpy`, `scipy`, `pedalboard`) | Tempo-locked beat + frame-timed SFX |
+| Finish & Review | `contact.py`, `encode.py` (FFmpeg) | Review contact sheets and final MP4 |
+
+## Production Brief (6 Blocks)
+
+Structure every film brief with six concrete blocks (not vague vibes). Between
+films, usually only `BRAND` changes:
+
+1. **BRAND**: Hero object/mascot (simple readable silhouette), app/workspace UI
+   (real labels, leave out unauthorized third-party logos), visible result built
+   on screen, and 3D set.
+2. **FORMAT**: Engine (`Blender + Cycles GPU`), resolution, fps, duration, BPM,
+   HTML interface, Canvas comp, and shared `timeline.py`.
+   - **Vertical 9:16 rule**: Build a dedicated 9:16 composition with larger type
+     and fewer elements — never crop a 16:9 render.
+3. **BEATS**: Exact second-by-second actions. Every hero interaction must produce
+   a visible state change in the comp.
+4. **CAMERA**: Opening framing, tracking height/shallow depth of field per beat,
+   and final hero lockup framing.
+5. **LOOK**: Emissive screens under dark glossy glass, light placement kept out of
+   specular screen reflections, brand-accurate color targets.
+6. **CHECKS**: Mandatory staged visual gates before full render.
+
+## Staged Build & Verification Loop
+
+Never render all frames blind. Follow this exact gate sequence:
+
+### 1. Build the pipeline headless
+- Generate `timeline.py`, UI/comp generators, `scene.py`, `gpu.py`, `render.py`,
+  `sound.py`, `encode.py`, and `contact.py`.
+- Always drive Blender headlessly via `blender -b`.
+
+### 2. Inspect UI + comp contact sheet first
+- Render the base interface texture and a comp contact sheet.
+- Check: legibility at phone size, framing margins, line weights, and alignment.
+
+### 3. Render 18 half-size preview stills (40 samples)
+- Assemble into one grid contact sheet and audit:
+  - Is all text readable at mobile width and inside safe margins?
+  - Are buttons, playhead, keyframes, and parented props in the exact right spots?
+  - Does the hero/brand color match the target hex under AgX?
+  - Are glass screens free of blown-out white light reflections?
+  - Is the final frame strong enough to stand alone as a poster?
+
+### 4. Apply exact numeric fixes
+- Fix concrete measured defects (e.g., exposure `0 -> -0.4`, ray width `2x`,
+  camera pull-in distance, shorter crack decay) and re-check stills before proceeding.
+
+### 5. Chunked GPU Render + Corrupt-Frame Scan
+Pass `-P gpu.py` on **every** invocation because Cycles GPU device selection is a
+Blender preference, not stored inside `.blend`:
+
+```bash
+blender -b scene.blend -P gpu.py -P render.py -- --frames 1-360 --out renders/full
+blender -b scene.blend -P gpu.py -P render.py -- --frames 105-145,285-360 --out renders/full
+```
+
+- Render in resumable chunks that skip existing valid PNGs.
+- After rendering, run a brightness/integrity scan across every frame to catch
+  blank, black, or corrupt frames (e.g., from GPU memory crunches) and re-render
+  only the failed frame ranges.
+
+### 6. Synthesized Audio + Loudness & True-Peak Checks
+- Read exact cue times from `timeline.py` to synthesize the beat and action SFX.
+- Verify two metrics before encoding:
+  1. **Half-second loudness curve**: ensure contrast (quieter intro/pre-drop,
+     stronger drop, smooth outro fade).
+  2. **True peak <= -1 dBTP**: synthesized transients overshoot inter-sample peaks
+     and clip on phone speakers; apply a high-frequency roll-off and `-1 dB`
+     true-peak ceiling (not just a sample-peak limiter).
+
+### 7. Final Encode (FFmpeg)
+
+```bash
+ffmpeg -framerate 30 -i renders/full/f_%04d.png -i build/sound.wav \
+  -vf "vignette=angle=PI/6" \
+  -c:v libx264 -profile:v high -crf 17 -pix_fmt yuv420p \
+  -c:a aac -b:a 320k -movflags +faststart -shortest film.mp4
+```
+
+(Adjust `-framerate` to match the composition FPS, e.g., `60` for 60 fps.)
+
+## Troubleshooting Reference
+
+| Problem | Fix |
+| --- | --- |
+| Hero/brand color looks washed out or pink | AgX color management lightens midtones. Lower exposure (e.g. `-0.4`), darken base color, and measure rendered pixels against target hex. |
+| Big white glare blocks on glass screens | Disable glossy visibility (`visible_glossy = False`) on lights so they do not reflect on screens. |
+| Parented objects land in the wrong spot | Call `bpy.context.view_layer.update()` before parenting, or children snap to the parent's origin. |
+| GPU out-of-memory mid-render | Render in smaller chunks that skip completed frames and pause for VRAM recovery. |
+| Blank or corrupt rendered frames | Scan every frame's mean brightness / file size and re-render only bad frame indices. |
+| FFmpeg says `No such filter` | Use a full FFmpeg build instead of an essentials/minimal build. |
+| Audio clips or distorts on phones | Enforce a true-peak ceiling at `-1 dBTP` plus high-frequency roll-off, not only sample-peak limiting. |

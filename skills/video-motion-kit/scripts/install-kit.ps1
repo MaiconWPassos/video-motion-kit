@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
 Instala o stack completo de 19 skills de vídeo e motion (HeyGen HyperFrames 4 core + Nate Herk Edit Kit 12 sem conflitos + watch + copywriting + blender-3d-motion).
 

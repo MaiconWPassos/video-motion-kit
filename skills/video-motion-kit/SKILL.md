@@ -27,6 +27,7 @@ Consulte o catálogo completo em [references/skill-matrix.md](references/skill-m
 | Objetivo do usuário | Fluxo / Skill principal | Referência neste kit |
 | --- | --- | --- |
 | Instalar o stack de 19 skills em projeto novo ou global | `scripts/install-kit.ps1` ou `.sh` | [references/install-guide.md](references/install-guide.md) |
+| Organizar pastas/artefatos ou escolher prompt pronto | Templates de pastas + 9 prompts prontos | [references/prompts-and-structure.md](references/prompts-and-structure.md) |
 | Anúncio vertical 9:16 (Reels/TikTok/Shorts), promo de app, vídeo em HTML/GSAP | `hyperframes` + `hyperframes-cli` + `hyperframes-registry` + `media-use` + `gsap` + `short-form-edit` | [references/production-playbook.md](references/production-playbook.md) |
 | Edição completa de talking-head longo | `edit-video` → `cut-silences` → `cut-mistakes` → `video-storytelling` → `hyperframes-video-beats` → `style-library` | [references/skill-matrix.md](references/skill-matrix.md) |
 | Showreel / brand reel no ritmo de BPM | `motion-showreel` + `gsap` + `hyperframes` | [references/skill-matrix.md](references/skill-matrix.md) |

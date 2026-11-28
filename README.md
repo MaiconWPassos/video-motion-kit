@@ -74,6 +74,73 @@ bash ./skills/video-motion-kit/scripts/install-kit.sh --scope global --target-di
 
 ---
 
+## Como organizar os artefatos em um novo projeto
+
+Antes de rodar o prompt no agente, organize os arquivos brutos do projeto assim (evite espaços, acentos ou extensões duplas como `.mp3.mp3`):
+
+```text
+meu-novo-anuncio/
+├── raw/                            # Arquivos originais enviados (nunca sobrescrever)
+│   ├── audio-locucao.mp3           # Locução mestre (define duração e cortes)
+│   ├── logo.png                    # Logo oficial PNG transparente
+│   ├── print-1.png                 # Prints numerados na ordem das cenas
+│   ├── print-2.png
+│   └── print-3.png
+├── assets/                         # Gerado pelo agente: áudio normalizado, BGM, SFX, logo dark e prints com blur de privacidade
+├── compositions/                   # Gerado pelo agente: 1 HTML por cena + captions.html
+├── renders/                        # Gerado pelo agente: MP4 final (ex: anuncio-9x16-60fps.mp4)
+├── hyperframes.json                # Configuração HyperFrames
+├── index.html                      # Timeline mestre
+├── transcript_words.json           # Timestamps por palavra da locução
+└── REVIEW.md                       # Relatório de QA visual e técnico
+```
+
+> Veja também as estruturas para **vídeo longo talking-head** e **Blender 3D procedural** em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
+
+---
+
+## Prompts de exemplo (copiar e colar)
+
+### 1. Instalar o stack completo de 19 skills em um projeto novo
+
+```text
+Use a skill video-motion-kit para instalar o stack completo de 19 skills neste projeto
+(em .agents/skills/), mantendo as 4 skills oficiais da HeyGen e excluindo as duplicatas do herk-edit-kit.
+Ao terminar, valide e liste todas as skills instaladas.
+```
+
+### 2. Criar anúncio vertical 9:16 (Reels/TikTok) com locução e prints
+
+```text
+@[./meu-novo-anuncio] Crie um vídeo vertical de anúncio (9:16, 1080x1920, 60fps) promovendo [MEU APP]:
+- Sincronize cortes, legendas e animações 3D com `raw/audio-locucao.mp3`.
+- Privacidade (CRÍTICO): aplique blur + tarja discreta dark sobre nomes completos, @usuários, CPF, placas ou e-mails nos prints.
+- Tela limpa (frases de 3–4 palavras) e Safe Zone (fora dos 20% inferiores e 15% da lateral direita).
+- Dark mode moderno (#0B0B0F + cor da marca) com mockups 3D fluidos (rotateX/Y, giros 3D, zoom punch-in e spring).
+- Trilha eletrônica/phonk limpa em ~15% da voz + SFX sutis (whooshes e pops).
+- Rode `hyperframes check`, inspecione snapshots e renderize o MP4 final em `renders/`.
+```
+
+### 3. Analisar referência + escrever roteiro sem clichês de IA
+
+```text
+1. Use a skill watch para analisar [URL OU ARQUIVO DE REFERÊNCIA] (gancho, ritmo, prova e CTA).
+2. Use a skill copywriting para criar 3 opções de roteiro de 35s para [MEU PRODUTO] prontas para locução.
+```
+
+### 4. Pedir ajustes finos após o preview (com precisão)
+
+```text
+Ajuste e gere novos snapshots antes de renderizar:
+- t=4.2s · Cena 1 · reduzir zoom do print-1 para não encostar na borda esquerda.
+- t=15.0s · Cena 3 · reforçar blur de privacidade no topo da tela.
+- Áudio · baixar BGM de 0.16 para 0.12 mantendo a locução em 1.0.
+```
+
+> Biblioteca completa com **9 prompts prontos** (incluindo *talking-head*, *Reels/Shorts*, *Motion Showreel*, *site para vídeo* e *Blender 3D Cycles*) em [`skills/video-motion-kit/references/prompts-and-structure.md`](skills/video-motion-kit/references/prompts-and-structure.md).
+
+---
+
 ## Pré-requisitos recomendados para produção de vídeo
 
 - **Node.js 22+** (para HyperFrames CLI e `npx skills`)
@@ -96,6 +163,7 @@ video-motion-kit/
         ├── SKILL.md                              # Skill única (ponto de entrada)
         ├── references/
         │   ├── install-guide.md                  # Passo a passo completo de instalação
+        │   ├── prompts-and-structure.md          # Organização de artefatos + 9 prompts prontos
         │   ├── skill-matrix.md                   # Mapa das 19 skills e roteamento
         │   ├── production-playbook.md            # Playbook unificado de produção e QA
         │   └── blender-3d-motion.md              # Guia completo Blender + Cycles headless
